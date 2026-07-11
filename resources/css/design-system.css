@@ -1,0 +1,393 @@
+/*
+|--------------------------------------------------------------------------
+| Design System — Portal Ekonomi Desa Tejoasri
+|--------------------------------------------------------------------------
+|
+| Token-token warna, typography, spacing, dan utility classes
+| sesuai dengan DESIGN.md. File ini di-import dari app.css.
+|
+| Font: Plus Jakarta Sans (Google Fonts, loaded via <link> di head)
+| Palette: Deep Green + Muted Gold + Off-white neutrals
+|
+*/
+
+/* ============================================
+   CSS Custom Properties (Design Tokens)
+   ============================================ */
+
+:root {
+    /* --- Primary (Deep Green) --- */
+    --color-primary: #004527;
+    --color-on-primary: #ffffff;
+    --color-primary-container: #1b5e3b;
+    --color-on-primary-container: #92d5a9;
+    --color-primary-tint: #e8f3ec;
+    --color-primary-hover: #085230;
+
+    /* --- Secondary (Muted Gold) --- */
+    --color-secondary: #735c00;
+    --color-on-secondary: #ffffff;
+    --color-secondary-container: #fed65b;
+    --color-on-secondary-container: #745c00;
+    --color-gold-accent: #d4af37;
+
+    /* --- Surfaces & Backgrounds --- */
+    --color-surface: #f9f9f7;
+    --color-surface-dim: #dadad8;
+    --color-surface-container-lowest: #ffffff;
+    --color-surface-container-low: #f4f4f2;
+    --color-surface-container: #eeeeec;
+    --color-surface-container-high: #e8e8e6;
+    --color-surface-container-highest: #e2e3e1;
+    --color-background: #f7f7f5;
+
+    /* --- Text --- */
+    --color-on-surface: #1a1c1b;
+    --color-on-surface-variant: #404942;
+    --color-text-body: #404942;
+    --color-text-muted: #707971;
+
+    /* --- Outlines & Borders --- */
+    --color-outline: #707971;
+    --color-outline-variant: #bfc9bf;
+    --color-border: #e0e0e0;
+
+    /* --- Semantic --- */
+    --color-error: #ba1a1a;
+    --color-on-error: #ffffff;
+    --color-error-container: #ffdad6;
+    --color-on-error-container: #93000a;
+    --color-success: #2f7d4f;
+
+    /* --- Elevation Shadows (tinted green) --- */
+    --shadow-sm: 0px 1px 4px rgba(27, 94, 59, 0.04);
+    --shadow-md: 0px 4px 12px rgba(27, 94, 59, 0.05);
+    --shadow-lg: 0px 8px 24px rgba(27, 94, 59, 0.08);
+    --shadow-xl: 0px 16px 48px rgba(27, 94, 59, 0.1);
+
+    /* --- Rounded --- */
+    --radius-sm: 0.25rem;
+    --radius-DEFAULT: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    --radius-full: 9999px;
+
+    /* --- Spacing --- */
+    --spacing-base: 4px;
+    --spacing-xs: 8px;
+    --spacing-sm: 16px;
+    --spacing-md: 24px;
+    --spacing-lg: 40px;
+    --spacing-xl: 80px;
+    --container-max: 1280px;
+    --gutter: 24px;
+
+    /* --- Navbar --- */
+    --navbar-height: 72px;
+}
+
+
+/* ============================================
+   Typography Scale
+   ============================================ */
+
+.text-display-lg {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 60px;
+    letter-spacing: -0.02em;
+}
+
+.text-display-lg-mobile {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    letter-spacing: -0.02em;
+}
+
+.text-headline-md {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 38px;
+    letter-spacing: -0.01em;
+}
+
+.text-headline-sm {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 32px;
+}
+
+.text-body-lg {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+}
+
+.text-body-md {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.text-label-md {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.05em;
+}
+
+.text-caption {
+    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+}
+
+
+/* ============================================
+   Layout Utilities
+   ============================================ */
+
+.container-page {
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+}
+
+.section-spacing {
+    padding-top: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+}
+
+@media (max-width: 768px) {
+    .section-spacing {
+        padding-top: var(--spacing-lg);
+        padding-bottom: var(--spacing-lg);
+    }
+}
+
+
+/* ============================================
+   Component: Badges (BUMDes / UMKM)
+   ============================================ */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-radius: var(--radius-full);
+}
+
+.badge-bumdes {
+    background-color: rgba(212, 175, 55, 0.15);
+    color: var(--color-gold-accent);
+}
+
+.badge-umkm {
+    background-color: rgba(47, 125, 79, 0.12);
+    color: var(--color-success);
+}
+
+.badge-berita {
+    background-color: rgba(0, 69, 39, 0.08);
+    color: var(--color-primary);
+}
+
+.badge-event {
+    background-color: rgba(115, 92, 0, 0.1);
+    color: var(--color-secondary);
+}
+
+.badge-kegiatan {
+    background-color: rgba(47, 125, 79, 0.12);
+    color: var(--color-success);
+}
+
+
+/* ============================================
+   Component: Buttons
+   ============================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 24px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    border-radius: var(--radius-DEFAULT);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    text-decoration: none;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-primary-container);
+    border: 1px solid var(--color-primary-container);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-primary-tint);
+}
+
+.btn-whatsapp {
+    background-color: var(--color-success);
+    color: #ffffff;
+}
+
+.btn-whatsapp:hover {
+    background-color: #267a42;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 13px;
+}
+
+.btn-lg {
+    padding: 14px 32px;
+    font-size: 16px;
+}
+
+
+/* ============================================
+   Component: Cards
+   ============================================ */
+
+.card {
+    background-color: var(--color-surface-container-lowest);
+    border-radius: var(--radius-DEFAULT);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+}
+
+.card-body {
+    padding: var(--spacing-md);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+
+/* ============================================
+   Component: Navbar (Public)
+   ============================================ */
+
+.navbar {
+    height: var(--navbar-height);
+    background-color: var(--color-surface-container-lowest);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+
+/* ============================================
+   Component: Footer
+   ============================================ */
+
+.footer {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+    padding: var(--spacing-xl) 0 var(--spacing-lg);
+}
+
+.footer a {
+    color: var(--color-on-primary-container);
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.footer a:hover {
+    opacity: 0.8;
+}
+
+
+/* ============================================
+   Data Table (Admin — row hover)
+   ============================================ */
+
+.table-row-hover:hover {
+    background-color: var(--color-primary-tint);
+}
+
+
+/* ============================================
+   Dropzone (Upload)
+   ============================================ */
+
+.dropzone {
+    border: 2px dashed rgba(47, 125, 79, 0.2);
+    border-radius: var(--radius-DEFAULT);
+    padding: var(--spacing-lg);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+    border-color: var(--color-success);
+    background-color: rgba(47, 125, 79, 0.04);
+}
+
+
+/* ============================================
+   Utilities
+   ============================================ */
+
+.text-primary { color: var(--color-primary); }
+.text-primary-container { color: var(--color-primary-container); }
+.text-secondary { color: var(--color-secondary); }
+.text-body { color: var(--color-text-body); }
+.text-muted { color: var(--color-text-muted); }
+.text-error { color: var(--color-error); }
+.text-success { color: var(--color-success); }
+
+.bg-surface { background-color: var(--color-surface); }
+.bg-surface-low { background-color: var(--color-surface-container-low); }
+.bg-primary-tint { background-color: var(--color-primary-tint); }
+.bg-background { background-color: var(--color-background); }
