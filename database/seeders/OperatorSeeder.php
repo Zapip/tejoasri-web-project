@@ -23,5 +23,14 @@ class OperatorSeeder extends Seeder
                 'email_verified_at' => now(),
             ]
         );
+
+        // User::firstOrCreate(
+        //     ['email' => 'portalekonomitejoasri@gmai.com'],
+        //     [
+        //         'name' => 'Administrator',
+        //         'password' => Hash::make('tejoasri2026'),
+        //         'email_verified_at' => now(),
+        //     ]
+        // );
     }
 }

@@ -3,12 +3,7 @@
     <div class="container-page h-full flex items-center justify-between">
         {{-- Brand / Logo --}}
         <a href="{{ route('home') }}" class="flex items-center gap-3 no-underline">
-            {{-- Logo placeholder — akan diganti dari Settings --}}
-            <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background-color: var(--color-primary-container);">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
-                </svg>
-            </div>
+            <img src="{{ asset('logo.webp') }}" alt="Logo Desa Tejoasri" class="w-10 h-10 object-contain" />
             <div>
                 <span class="text-label-md block" style="color: var(--color-primary-container);">Portal Ekonomi</span>
                 <span class="text-caption block" style="color: var(--color-text-muted);">Desa Tejoasri</span>
