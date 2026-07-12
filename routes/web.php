@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/usaha', [UsahaController::class, 'index'])->name('usaha.index');
-Route::get('/usaha/{usaha:slug}', [UsahaController::class, 'show'])->name('usaha.show');
+Route::get('/usaha/{slug}', [UsahaController::class, 'show'])->name('usaha.show');
 
 Route::prefix('kegiatan')->name('kegiatan.')->group(function () {
     Route::get('/', [ArticleController::class, 'index'])->name('index');

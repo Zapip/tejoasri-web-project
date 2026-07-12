@@ -87,13 +87,12 @@
     --navbar-height: 72px;
 }
 
-
 /* ============================================
    Typography Scale
    ============================================ */
 
 .text-display-lg {
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 48px;
     font-weight: 700;
     line-height: 60px;
@@ -101,7 +100,7 @@
 }
 
 .text-display-lg-mobile {
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 32px;
     font-weight: 700;
     line-height: 40px;
@@ -109,7 +108,7 @@
 }
 
 .text-headline-md {
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 30px;
     font-weight: 600;
     line-height: 38px;
@@ -117,28 +116,28 @@
 }
 
 .text-headline-sm {
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 24px;
     font-weight: 600;
     line-height: 32px;
 }
 
 .text-body-lg {
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 18px;
     font-weight: 400;
     line-height: 28px;
 }
 
 .text-body-md {
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 16px;
     font-weight: 400;
     line-height: 24px;
 }
 
 .text-label-md {
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 14px;
     font-weight: 600;
     line-height: 20px;
@@ -146,12 +145,11 @@
 }
 
 .text-caption {
-    font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-size: 12px;
     font-weight: 400;
     line-height: 16px;
 }
-
 
 /* ============================================
    Layout Utilities
@@ -176,7 +174,6 @@
         padding-bottom: var(--spacing-lg);
     }
 }
-
 
 /* ============================================
    Component: Badges (BUMDes / UMKM)
@@ -218,7 +215,6 @@
     color: var(--color-success);
 }
 
-
 /* ============================================
    Component: Buttons
    ============================================ */
@@ -229,7 +225,7 @@
     justify-content: center;
     gap: 8px;
     padding: 12px 24px;
-    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-family: "Plus Jakarta Sans", sans-serif;
     font-size: 14px;
     font-weight: 600;
     line-height: 20px;
@@ -282,7 +278,6 @@
     font-size: 16px;
 }
 
-
 /* ============================================
    Component: Cards
    ============================================ */
@@ -292,7 +287,9 @@
     border-radius: var(--radius-DEFAULT);
     box-shadow: var(--shadow-md);
     overflow: hidden;
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
 }
 
 .card:hover {
@@ -310,7 +307,6 @@
     object-fit: cover;
 }
 
-
 /* ============================================
    Component: Navbar (Public)
    ============================================ */
@@ -323,7 +319,6 @@
     top: 0;
     z-index: 50;
 }
-
 
 /* ============================================
    Component: Footer
@@ -345,7 +340,6 @@
     opacity: 0.8;
 }
 
-
 /* ============================================
    Data Table (Admin — row hover)
    ============================================ */
@@ -353,7 +347,6 @@
 .table-row-hover:hover {
     background-color: var(--color-primary-tint);
 }
-
 
 /* ============================================
    Dropzone (Upload)
@@ -365,7 +358,9 @@
     padding: var(--spacing-lg);
     text-align: center;
     cursor: pointer;
-    transition: border-color 0.2s, background-color 0.2s;
+    transition:
+        border-color 0.2s,
+        background-color 0.2s;
 }
 
 .dropzone:hover,
@@ -374,20 +369,208 @@
     background-color: rgba(47, 125, 79, 0.04);
 }
 
-
 /* ============================================
    Utilities
    ============================================ */
 
-.text-primary { color: var(--color-primary); }
-.text-primary-container { color: var(--color-primary-container); }
-.text-secondary { color: var(--color-secondary); }
-.text-body { color: var(--color-text-body); }
-.text-muted { color: var(--color-text-muted); }
-.text-error { color: var(--color-error); }
-.text-success { color: var(--color-success); }
+.text-primary {
+    color: var(--color-primary);
+}
+.text-primary-container {
+    color: var(--color-primary-container);
+}
+.text-secondary {
+    color: var(--color-secondary);
+}
+.text-body {
+    color: var(--color-text-body);
+}
+.text-muted {
+    color: var(--color-text-muted);
+}
+.text-error {
+    color: var(--color-error);
+}
+.text-success {
+    color: var(--color-success);
+}
 
-.bg-surface { background-color: var(--color-surface); }
-.bg-surface-low { background-color: var(--color-surface-container-low); }
-.bg-primary-tint { background-color: var(--color-primary-tint); }
-.bg-background { background-color: var(--color-background); }
+.bg-surface {
+    background-color: var(--color-surface);
+}
+.bg-surface-low {
+    background-color: var(--color-surface-container-low);
+}
+.bg-primary-tint {
+    background-color: var(--color-primary-tint);
+}
+.bg-background {
+    background-color: var(--color-background);
+}
+
+/* ============================================
+   Typography: Additional Sizes
+   ============================================ */
+
+.text-display-sm {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 36px;
+    letter-spacing: -0.01em;
+}
+
+.text-display-md {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 44px;
+    letter-spacing: -0.02em;
+}
+
+.text-title-lg {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 28px;
+}
+
+.text-title-md {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+.text-body-sm {
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+}
+
+/* ============================================
+   Component: Filter Chips (Category Tabs)
+   ============================================ */
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 20px;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-outline-variant);
+    color: var(--color-text-body);
+    background-color: transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+    border-color: var(--color-primary-container);
+    color: var(--color-primary-container);
+    background-color: var(--color-primary-tint);
+}
+
+.filter-chip-active {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary-container);
+}
+
+.filter-chip-active:hover {
+    background-color: var(--color-primary-hover);
+    color: var(--color-on-primary);
+    border-color: var(--color-primary-hover);
+}
+
+/* ============================================
+   Component: Badge Variants (additional)
+   ============================================ */
+
+.badge-surface {
+    background-color: var(--color-surface-container-high);
+    color: var(--color-on-surface-variant);
+}
+
+.badge-success {
+    background-color: rgba(47, 125, 79, 0.12);
+    color: var(--color-success);
+}
+
+.badge-danger {
+    background-color: rgba(186, 26, 26, 0.1);
+    color: var(--color-error);
+}
+
+/* ============================================
+   Component: CKEditor 5
+   ============================================ */
+.ck-editor__editable {
+    min-height: 200px;
+    color: #000;
+}
+
+.dark .ck-editor__editable {
+    background: #18181b !important;
+    color: #fff !important;
+}
+
+.dark .ck-toolbar {
+    background: #27272a !important;
+    border-color: #3f3f46 !important;
+}
+
+.dark .ck-editor__editable {
+    border-color: #3f3f46 !important;
+}
+
+.ck-editor .ck-editor__editable {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* 1. Kembalikan ukuran & ketebalan Heading di Editor Admin */
+.ck-editor__editable h1 { font-size: 2em !important; font-weight: bold !important; margin-bottom: 0.5em !important; }
+.ck-editor__editable h2 { font-size: 1.5em !important; font-weight: bold !important; margin-bottom: 0.5em !important; }
+.ck-editor__editable h3 { font-size: 1.25em !important; font-weight: bold !important; margin-bottom: 0.5em !important; }
+
+/* 2. Kembalikan spasi Paragraf biasa di Editor Admin */
+.ck-editor__editable p { margin-bottom: 0.75em !important; }
+
+/* 3. Kembalikan indentasi dan titik/angka pada List di Editor Admin */
+.ck-editor__editable ul { 
+    list-style-type: disc !important; 
+    margin-left: 2em !important; 
+    margin-bottom: 1em !important; 
+}
+.ck-editor__editable ol { 
+    list-style-type: decimal !important; 
+    margin-left: 2em !important; 
+    margin-bottom: 1em !important; 
+}
+.ck-editor__editable li {
+    margin-bottom: 0.25em !important;
+}
+
+
+/* ============================================
+   Visitor View: .prose Adjustments
+   ============================================ */
+/* Mengatur spasi konten CKEditor di public view agar tidak terlalu renggang */
+.prose p {
+    margin-top: 0.25em !important;
+    margin-bottom: 0.75em !important;
+}
+.prose ul, .prose ol {
+    margin-top: 0.25em !important;
+    margin-bottom: 0.75em !important;
+}
+.prose li {
+    margin-top: 0.1em !important;
+    margin-bottom: 0.1em !important;
+}

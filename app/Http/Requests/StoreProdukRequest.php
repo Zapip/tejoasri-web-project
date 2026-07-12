@@ -15,6 +15,13 @@ class StoreProdukRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'is_available' => $this->has('is_available'),
+        ]);
+    }
+
     public function rules(): array
     {
         return [

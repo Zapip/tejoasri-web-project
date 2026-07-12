@@ -13,13 +13,13 @@
         {{-- Desktop Navigation --}}
         <div class="hidden md:flex items-center gap-8">
             <a href="{{ route('home') }}"
-               class="text-label-md no-underline transition-colors duration-200 {{ request()->routeIs('home') ? '' : '' }}"
+               class="text-label-md no-underline transition-colors duration-200"
                style="color: {{ request()->routeIs('home') ? 'var(--color-primary-container)' : 'var(--color-text-body)' }};">
                 Beranda
             </a>
             <a href="{{ route('usaha.index') }}"
-               class="text-label-md no-underline transition-colors duration-200"
-               style="color: {{ request()->routeIs('usaha.*') ? 'var(--color-primary-container)' : 'var(--color-text-body)' }};">
+               class="text-label-md no-underline transition-colors duration-200 {{ request()->routeIs('usaha.*') ? 'font-bold' : '' }}"
+               style="color: {{ request()->routeIs('usaha.*') ? 'var(--color-primary-container)' : 'var(--color-text-body)' }}; {{ request()->routeIs('usaha.*') ? 'text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;' : '' }}">
                 Usaha
             </a>
             <a href="{{ route('kegiatan.index') }}"
@@ -27,6 +27,18 @@
                style="color: {{ request()->routeIs('kegiatan.*') ? 'var(--color-primary-container)' : 'var(--color-text-body)' }};">
                 Kegiatan Ekonomi
             </a>
+
+            {{-- Login Admin Button
+            <a href="{{ route('login') }}"
+               class="btn btn-secondary btn-sm"
+               style="border-color: var(--color-primary); color: var(--color-primary); gap: 6px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                    <polyline points="10 17 15 12 10 7"/>
+                    <line x1="15" x2="3" y1="12" y2="12"/>
+                </svg>
+                Login Admin
+            </a> --}}
         </div>
 
         {{-- Mobile Toggle --}}
@@ -44,12 +56,13 @@
         </button>
     </div>
 
-    {{-- Mobile Menu --}}
+    {{-- Mobile Menu
     <div id="mobile-menu" class="hidden md:hidden border-t" style="background-color: var(--color-surface-container-lowest); border-color: var(--color-border);">
         <div class="container-page py-4 flex flex-col gap-3">
             <a href="{{ route('home') }}" class="text-label-md py-2 no-underline" style="color: var(--color-text-body);">Beranda</a>
             <a href="{{ route('usaha.index') }}" class="text-label-md py-2 no-underline" style="color: var(--color-text-body);">Usaha</a>
             <a href="{{ route('kegiatan.index') }}" class="text-label-md py-2 no-underline" style="color: var(--color-text-body);">Kegiatan Ekonomi</a>
+            <a href="{{ route('login') }}" class="btn btn-secondary btn-sm mt-2 text-center">Login Admin</a>
         </div>
-    </div>
+    </div> --}}
 </nav>

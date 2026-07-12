@@ -20,6 +20,7 @@ class Usaha extends Model
         'kontak_wa',
         'pengelola',
         'map_url',
+        'toko_online_url',
     ];
 
     public function produks(): HasMany
