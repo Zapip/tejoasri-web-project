@@ -23,8 +23,8 @@
                 Usaha
             </a>
             <a href="{{ route('kegiatan.index') }}"
-               class="text-label-md no-underline transition-colors duration-200"
-               style="color: {{ request()->routeIs('kegiatan.*') ? 'var(--color-primary-container)' : 'var(--color-text-body)' }};">
+               class="text-label-md no-underline transition-colors duration-200 {{ request()->routeIs('kegiatan.*') ? 'font-bold' : '' }}"
+               style="color: {{ request()->routeIs('kegiatan.*') ? 'var(--color-primary-container)' : 'var(--color-text-body)' }}; {{ request()->routeIs('kegiatan.*') ? 'text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;' : '' }}">
                 Kegiatan Ekonomi
             </a>
 
@@ -56,13 +56,13 @@
         </button>
     </div>
 
-    {{-- Mobile Menu
+    {{-- Mobile Menu --}}
     <div id="mobile-menu" class="hidden md:hidden border-t" style="background-color: var(--color-surface-container-lowest); border-color: var(--color-border);">
         <div class="container-page py-4 flex flex-col gap-3">
             <a href="{{ route('home') }}" class="text-label-md py-2 no-underline" style="color: var(--color-text-body);">Beranda</a>
             <a href="{{ route('usaha.index') }}" class="text-label-md py-2 no-underline" style="color: var(--color-text-body);">Usaha</a>
             <a href="{{ route('kegiatan.index') }}" class="text-label-md py-2 no-underline" style="color: var(--color-text-body);">Kegiatan Ekonomi</a>
-            <a href="{{ route('login') }}" class="btn btn-secondary btn-sm mt-2 text-center">Login Admin</a>
+            {{-- <a href="{{ route('login') }}" class="btn btn-secondary btn-sm mt-2 text-center">Login Admin</a> --}}
         </div>
-    </div> --}}
+    </div>
 </nav>

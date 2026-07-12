@@ -37,4 +37,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     // Site Settings (single-record, edit + update only)
     Route::get('setting', [SettingController::class, 'edit'])->name('setting.edit');
     Route::put('setting', [SettingController::class, 'update'])->name('setting.update');
+
+    // Media Management
+    Route::delete('media/{media}', [\App\Http\Controllers\Admin\MediaController::class, 'destroy'])->name('media.destroy');
 });
