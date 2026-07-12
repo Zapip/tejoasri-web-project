@@ -17,6 +17,7 @@
     {{-- Footer --}}
     <x-public.footer />
 
+    @fluxScripts
     @stack('scripts')
 </body>
 </html>

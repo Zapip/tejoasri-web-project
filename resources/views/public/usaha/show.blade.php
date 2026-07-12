@@ -1,18 +1,51 @@
 <x-layouts::public>
-    {{-- Hero Image Section --}}
-    <section class="relative w-full" style="height: 480px; background-color: var(--color-surface-container-high);">
+    <div x-data="{ activeImage: '{{ $usaha->primaryImage ? Storage::url($usaha->primaryImage->file_path) : '' }}', fullscreenOpen: false }">
+        {{-- Hero Image Section --}}
+        <section class="relative w-full" style="height: 480px; background-color: var(--color-surface-container-high);">
+            @if($usaha->primaryImage)
+                <img :src="activeImage" src="{{ Storage::url($usaha->primaryImage->file_path) }}"
+                     alt="{{ $usaha->nama_usaha }}"
+                     class="w-full h-full object-cover cursor-zoom-in hover:opacity-95 transition-opacity"
+                     @click="fullscreenOpen = true">
+            @else
+                <div class="w-full h-full flex items-center justify-center" style="color: var(--color-outline-variant);">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
+                    </svg>
+                </div>
+            @endif
+        </section>
+
+        {{-- Fullscreen Lightbox Modal --}}
         @if($usaha->primaryImage)
-            <img src="{{ Storage::url($usaha->primaryImage->file_path) }}"
-                 alt="{{ $usaha->nama_usaha }}"
-                 class="w-full h-full object-cover">
-        @else
-            <div class="w-full h-full flex items-center justify-center" style="color: var(--color-outline-variant);">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z" />
-                </svg>
+            <div x-show="fullscreenOpen" 
+                 x-transition:enter="transition ease-out duration-300"
+                 x-transition:enter-start="opacity-0"
+                 x-transition:enter-end="opacity-100"
+                 x-transition:leave="transition ease-in duration-200"
+                 x-transition:leave-start="opacity-100"
+                 x-transition:leave-end="opacity-0"
+                 @keydown.escape.window="fullscreenOpen = false"
+                 class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+                 style="display: none;">
+                
+                {{-- Close button --}}
+                <button @click="fullscreenOpen = false" 
+                        class="absolute top-4 right-4 text-white hover:text-gray-300 transition-colors p-2 focus:outline-none"
+                        aria-label="Tutup">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+
+                {{-- Fullscreen Image --}}
+                <img :src="activeImage" 
+                     src="{{ Storage::url($usaha->primaryImage->file_path) }}"
+                     alt="{{ $usaha->nama_usaha }}"
+                     class="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
+                     @click.away="fullscreenOpen = false">
             </div>
         @endif
-    </section>
 
     {{-- Content Section --}}
     <section class="section-spacing" style="background-color: var(--color-surface-container-lowest); margin-top: -80px; position: relative; z-index: 10;">
@@ -39,11 +72,33 @@
                     @endif
 
                     {{-- Description --}}
-                    <div class="prose prose-zinc dark:prose-invert max-w-none mb-8">
-                        <div class="text-body-lg" style="color: var(--color-text-body); line-height: 1.8;">
-                            {!! $usaha->deskripsi !!}
-                        </div>
-                    </div>
+                    @if($usaha->deskripsi)
+                        @if(strlen(strip_tags($usaha->deskripsi)) > 300)
+                            <article class="prose prose-zinc dark:prose-invert max-w-none mb-8" x-data="{ expanded: false }">
+                                <div class="relative">
+                                    <div :class="expanded ? 'max-h-none pb-4' : 'max-h-[200px] overflow-hidden'" class="text-body-lg transition-all duration-300" style="color: var(--color-text-body); line-height: 1.8;">
+                                        {!! $usaha->deskripsi !!}
+                                    </div>
+                                    
+                                    {{-- Gradient Overlay --}}
+                                    <div x-show="!expanded" class="absolute bottom-0 left-0 w-full h-24 bg-linear-to-t from-white dark:from-zinc-900 to-transparent pointer-events-none"></div>
+                                </div>
+                                
+                                <button @click="expanded = !expanded" class="mt-2 text-sm font-semibold flex items-center gap-1 hover:opacity-80 transition-opacity" style="color: var(--color-primary);">
+                                    <span x-text="expanded ? 'Tampilkan Lebih Sedikit' : 'Baca Selengkapnya'"></span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" :class="expanded ? 'rotate-180' : ''" class="h-4 w-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
+                            </article>
+                        @else
+                            <article class="prose prose-zinc dark:prose-invert max-w-none mb-8">
+                                <div class="text-body-lg" style="color: var(--color-text-body); line-height: 1.8;">
+                                    {!! $usaha->deskripsi !!}
+                                </div>
+                            </article>
+                        @endif
+                    @endif
 
                     {{-- Action Buttons --}}
                     <div class="flex flex-wrap items-center gap-3">
@@ -77,7 +132,7 @@
 
                         @if($usaha->alamat)
                             <div class="flex items-start gap-3 mb-5">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mt-0.5 flex-shrink-0" style="color: var(--color-primary-container);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mt-0.5 shrink-0" style="color: var(--color-primary-container);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                                 </svg>
@@ -103,9 +158,13 @@
             @if($usaha->gallery->count() > 1)
                 <div class="mt-10 flex gap-4 overflow-x-auto pb-2" style="scrollbar-width: thin;">
                     @foreach($usaha->gallery as $media)
-                        <div class="w-28 h-28 shrink-0 rounded-lg overflow-hidden cursor-pointer border-2 transition-colors duration-200 {{ $media->is_primary ? 'border-2' : 'border-transparent' }} hover:opacity-80"
-                             style="{{ $media->is_primary ? 'border-color: var(--color-primary-container);' : '' }}">
-                            <img src="{{ Storage::url($media->file_path) }}" alt="Galeri {{ $usaha->nama_usaha }}" class="w-full h-full object-cover" loading="lazy">
+                        @php $imageUrl = Storage::url($media->file_path); @endphp
+                        <div @click="activeImage = '{{ $imageUrl }}'"
+                             class="w-28 h-28 shrink-0 rounded-lg overflow-hidden cursor-pointer border-2 transition-all duration-200 hover:opacity-80 {{ $media->is_primary ? 'border-primary' : 'border-transparent' }}"
+                             :class="activeImage === '{{ $imageUrl }}' ? 'border-primary' : 'border-transparent'"
+                             style="{{ $media->is_primary ? 'border-color: var(--color-primary-container);' : 'border-color: transparent;' }}"
+                             :style="activeImage === '{{ $imageUrl }}' ? 'border-color: var(--color-primary-container);' : 'border-color: transparent;'">
+                            <img src="{{ $imageUrl }}" alt="Galeri {{ $usaha->nama_usaha }}" class="w-full h-full object-cover" loading="lazy">
                         </div>
                     @endforeach
                 </div>
@@ -128,7 +187,7 @@
                         @foreach($usaha->produks as $produk)
                             <div class="card overflow-hidden group">
                                 {{-- Product Image --}}
-                                <div class="w-full aspect-square overflow-hidden" style="background-color: var(--color-surface-container-low);">
+                                <div class="w-full aspect-video overflow-hidden" style="background-color: var(--color-surface-container-low);">
                                     @if($produk->primaryImage)
                                         <img src="{{ Storage::url($produk->primaryImage->file_path) }}"
                                              alt="{{ $produk->nama_produk }}"
@@ -146,9 +205,28 @@
                                 {{-- Product Info --}}
                                 <div class="p-5">
                                     <h3 class="text-title-md font-semibold mb-2" style="color: var(--color-on-surface);">{{ $produk->nama_produk }}</h3>
-                                    <p class="text-body-sm line-clamp-2 mb-4" style="color: var(--color-text-muted);">
-                                        {{ $produk->deskripsi ? strip_tags(str_replace(['<p>', '<br>', '<br/>', '<ul>', '<li>'], [' ', ' ', ' ', ' ', ' '], $produk->deskripsi)) : 'Belum ada deskripsi.' }}
-                                    </p>
+                                    @php
+                                        $cleanDesc = $produk->deskripsi ? trim(strip_tags(str_replace(['<p>', '<br>', '<br/>', '<ul>', '<li>'], [' ', ' ', ' ', ' ', ' '], $produk->deskripsi))) : '';
+                                    @endphp
+                                    @if($cleanDesc)
+                                        <div x-data="{ expanded: false }" class="mb-4">
+                                            {{-- Tampilan saat Ciut (Plain Text) --}}
+                                            <div x-show="!expanded" class="text-body-sm line-clamp-2" style="color: var(--color-text-muted);">
+                                                {{ $cleanDesc }}
+                                            </div>
+
+                                            {{-- Tampilan saat Ekspansi (Rich HTML) --}}
+                                            <div x-show="expanded" class="prose prose-zinc dark:prose-invert max-w-none text-body-sm" style="color: var(--color-text-muted);">
+                                                {!! $produk->deskripsi !!}
+                                            </div>
+
+                                            @if(strlen($cleanDesc) > 90)
+                                                <button @click="expanded = !expanded" class="text-xs font-medium mt-1 hover:underline focus:outline-none" style="color: var(--color-primary);">
+                                                    <span x-text="expanded ? 'Sembunyikan' : 'Baca Selengkapnya'"></span>
+                                                </button>
+                                            @endif
+                                        </div>
+                                    @endif
 
                                     <div class="flex items-center justify-between">
                                         @if($produk->harga)
@@ -185,4 +263,5 @@
 
         </div>
     </section>
+</div>
 </x-layouts::public>

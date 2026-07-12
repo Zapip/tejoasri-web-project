@@ -39,12 +39,33 @@
                                     <div class="flex items-center justify-end gap-2">
                                         <flux:button size="sm" variant="subtle" icon="building-storefront" :href="route('admin.usaha.produk.index', $usaha)">Produk</flux:button>
                                         <flux:button size="sm" variant="subtle" icon="pencil-square" :href="route('admin.usaha.edit', $usaha)">Edit</flux:button>
-                                        
-                                        <form action="{{ route('admin.usaha.destroy', $usaha) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus usaha ini? Semua produk di dalamnya juga akan terhapus.');" class="inline-block">
-                                            @csrf
-                                            @method('DELETE')
-                                            <flux:button size="sm" variant="danger" icon="trash" type="submit">Hapus</flux:button>
-                                        </form>
+                                        <flux:modal.trigger name="delete-usaha-{{ $usaha->id }}">
+                                            <flux:button size="sm" variant="danger" icon="trash">Hapus</flux:button>
+                                        </flux:modal.trigger>
+
+                                        <flux:modal name="delete-usaha-{{ $usaha->id }}" class="md:w-96">
+                                            <form action="{{ route('admin.usaha.destroy', $usaha) }}" method="POST" class="space-y-6 text-left">
+                                                @csrf
+                                                @method('DELETE')
+                                                
+                                                <div>
+                                                    <flux:heading size="lg">Konfirmasi Hapus</flux:heading>
+                                                    <flux:text class="mt-4">
+                                                        Apakah Anda yakin ingin menghapus usaha ini? Semua produk di dalamnya juga akan terhapus secara permanen.
+                                                    </flux:text>
+                                                </div>
+
+                                                <div class="flex gap-2">
+                                                    <flux:spacer />
+                                                    
+                                                    <flux:modal.close>
+                                                        <flux:button variant="ghost">Batal</flux:button>
+                                                    </flux:modal.close>
+
+                                                    <flux:button type="submit" variant="danger">Hapus Usaha</flux:button>
+                                                </div>
+                                            </form>
+                                        </flux:modal>
                                     </div>
                                 </td>
                             </tr>

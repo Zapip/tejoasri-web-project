@@ -13,10 +13,13 @@
                 class="flex flex-col gap-6">
                 @csrf
 
+                <flux:input name="nama_produk" :label="__('Nama Produk')" required :value="old('nama_produk')" />
+                
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <flux:input name="nama_produk" :label="__('Nama Produk')" required :value="old('nama_produk')" />
                     <flux:input name="harga" type="number" :label="__('Harga (Opsional)')" placeholder="Contoh: 15000"
                         :value="old('harga')" />
+                    <flux:input name="satuan" :label="__('Satuan (Opsional)')" placeholder="Contoh: Pcs, Kg, Pax"
+                        :value="old('satuan')" />
                 </div>
 
                 <div>

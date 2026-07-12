@@ -16,7 +16,8 @@
         <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-sm text-left">
-                    <thead class="bg-zinc-50 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 font-medium border-b border-zinc-200 dark:border-zinc-700">
+                    <thead
+                        class="bg-zinc-50 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400 font-medium border-b border-zinc-200 dark:border-zinc-700">
                         <tr>
                             <th class="px-6 py-3">Nama Produk</th>
                             <th class="px-6 py-3">Harga</th>
@@ -40,13 +41,38 @@
                                 </td>
                                 <td class="px-6 py-4 text-right">
                                     <div class="flex items-center justify-end gap-2">
-                                        <flux:button size="sm" variant="subtle" icon="pencil-square" :href="route('admin.produk.edit', $produk)">Edit</flux:button>
-                                        
-                                        <form action="{{ route('admin.produk.destroy', $produk) }}" method="POST" onsubmit="return confirm('Hapus produk ini?');" class="inline-block">
-                                            @csrf
-                                            @method('DELETE')
-                                            <flux:button size="sm" variant="danger" icon="trash" type="submit">Hapus</flux:button>
-                                        </form>
+                                        <flux:button size="sm" variant="subtle" icon="pencil-square"
+                                            :href="route('admin.produk.edit', $produk)">Edit</flux:button>
+                                        <flux:modal.trigger name="delete-produk-{{ $produk->id }}">
+                                            <flux:button size="sm" variant="danger" icon="trash">Hapus</flux:button>
+                                        </flux:modal.trigger>
+
+                                        <flux:modal name="delete-produk-{{ $produk->id }}" class="md:w-96">
+                                            <form action="{{ route('admin.produk.destroy', $produk) }}" method="POST"
+                                                class="space-y-6 text-left">
+                                                @csrf
+                                                @method('DELETE')
+
+                                                <div>
+                                                    <flux:heading size="lg">Konfirmasi Hapus</flux:heading>
+                                                    <flux:text class="mt-4">
+
+                                                        Apakah Anda yakin ingin menghapus produk ini? Tindakan ini tidak
+                                                        dapat dibatalkan.
+                                                    </flux:text>
+                                                </div>
+
+                                                <div class="flex gap-2">
+                                                    <flux:spacer />
+
+                                                    <flux:modal.close>
+                                                        <flux:button variant="ghost">Batal</flux:button>
+                                                    </flux:modal.close>
+
+                                                    <flux:button type="submit" variant="danger">Hapus Produk</flux:button>
+                                                </div>
+                                            </form>
+                                        </flux:modal>
                                     </div>
                                 </td>
                             </tr>
@@ -60,7 +86,7 @@
                     </tbody>
                 </table>
             </div>
-            
+
             @if($produks->hasPages())
                 <div class="px-6 py-4 border-t border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50">
                     {{ $produks->links() }}

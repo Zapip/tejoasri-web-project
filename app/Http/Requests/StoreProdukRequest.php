@@ -28,6 +28,7 @@ class StoreProdukRequest extends FormRequest
             'nama_produk' => ['required', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string'],
             'harga' => ['nullable', 'numeric', 'min:0'],
+            'satuan' => ['nullable', 'string', 'max:50'],
             'is_available' => ['boolean'],
             'images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:7168'],
         ];

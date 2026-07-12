@@ -14,11 +14,14 @@
                 @csrf
                 @method('PUT')
 
+                <flux:input name="nama_produk" :label="__('Nama Produk')" required
+                    :value="old('nama_produk', $produk->nama_produk)" />
+                    
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <flux:input name="nama_produk" :label="__('Nama Produk')" required
-                        :value="old('nama_produk', $produk->nama_produk)" />
                     <flux:input name="harga" type="number" :label="__('Harga (Opsional)')"
                         :value="old('harga', $produk->harga ? (int) $produk->harga : '')" />
+                    <flux:input name="satuan" :label="__('Satuan (Opsional)')" placeholder="Contoh: Pcs, Kg, Pax"
+                        :value="old('satuan', $produk->satuan)" />
                 </div>
 
                 <div>

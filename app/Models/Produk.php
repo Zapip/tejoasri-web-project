@@ -17,6 +17,7 @@ class Produk extends Model
         'slug',
         'deskripsi',
         'harga',
+        'satuan',
         'is_available',
     ];
 
