@@ -5,36 +5,69 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\View\View;
 
 class UserController extends Controller
 {
-    public function index()
+    public function index(): View
     {
-        return view('admin.user.index');
+        $users = User::query()->latest()->paginate(10);
+
+        return view('admin.user.index', compact('users'));
     }
 
-    public function create()
+    public function create(): View
     {
         return view('admin.user.create');
     }
 
-    public function store()
+    public function store(StoreUserRequest $request): RedirectResponse
     {
-        // Akan diimplementasi di Fase 4.5
+        User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+        ]);
+
+        return redirect()->route('admin.user.index')
+            ->with('success', __('Operator baru berhasil ditambahkan.'));
     }
 
-    public function edit(int $id)
+    public function edit(User $user): View
     {
-        return view('admin.user.edit');
+        return view('admin.user.edit', compact('user'));
     }
 
-    public function update(int $id)
+    public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
-        // Akan diimplementasi di Fase 4.5
+        $user->name = $request->name;
+        $user->email = $request->email;
+
+        if ($request->filled('password')) {
+            $user->password = Hash::make($request->password);
+        }
+
+        $user->save();
+
+        return redirect()->route('admin.user.index')
+            ->with('success', __('Data operator berhasil diperbarui.'));
     }
 
-    public function destroy(int $id)
+    public function destroy(User $user): RedirectResponse
     {
-        // Akan diimplementasi di Fase 4.5
+        if ($user->id === auth()->id()) {
+            return redirect()->route('admin.user.index')
+                ->with('error', __('Anda tidak dapat menghapus akun Anda sendiri yang sedang digunakan.'));
+        }
+
+        $user->delete();
+
+        return redirect()->route('admin.user.index')
+            ->with('success', __('Akun operator berhasil dihapus.'));
     }
 }

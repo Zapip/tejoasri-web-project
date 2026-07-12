@@ -15,9 +15,7 @@
                 <div class="flex items-center justify-between">
                     <flux:text class="text-sm font-semibold text-zinc-500 uppercase tracking-wider">{{ __('Usaha BUMDes') }}</flux:text>
                     <span class="p-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-[#735c00]">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.33-1M3.75 21h16.5M12 2.25v2.25M3 13.5h18" />
-                        </svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house-icon lucide-house"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                     </span>
                 </div>
                 <flux:heading size="xl" class="mt-4 font-bold text-zinc-900 dark:text-zinc-100">{{ $totalBumdes }}</flux:heading>
