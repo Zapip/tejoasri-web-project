@@ -1,4 +1,21 @@
 <x-layouts::public>
+    {{-- Reading Progress Bar --}}
+    <div x-data="{ 
+            percent: 0,
+            updateProgress() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                this.percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+            }
+         }"
+         @scroll.window="updateProgress()"
+         x-init="updateProgress()"
+         class="fixed top-0 left-0 w-full h-1 z-50 pointer-events-none bg-transparent">
+        <div class="h-full transition-all duration-75"
+             :style="`width: ${percent}%; background-color: var(--color-primary-container);`"
+             style="width: 0%;"></div>
+    </div>
+
     <div x-data="{ activeImage: '{{ $article->primaryImage ? Storage::url($article->primaryImage->file_path) : '' }}', fullscreenOpen: false }">
         {{-- Hero Image Section --}}
         <section class="relative w-full" style="height: 480px; background-color: var(--color-surface-container-high);">

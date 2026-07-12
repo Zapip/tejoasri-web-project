@@ -17,6 +17,7 @@ class ProdukController extends Controller
     public function index(Usaha $usaha)
     {
         $produks = $usaha->produks()->latest()->paginate(10);
+
         return view('admin.produk.index', compact('usaha', 'produks'));
     }
 
@@ -28,7 +29,7 @@ class ProdukController extends Controller
     public function store(StoreProdukRequest $request, Usaha $usaha, ImageUploadService $uploadService)
     {
         $data = $request->validated();
-        $data['slug'] = Str::slug($data['nama_produk']) . '-' . Str::random(5);
+        $data['slug'] = Str::slug($data['nama_produk']).'-'.Str::random(5);
 
         $produk = $usaha->produks()->create($data);
 
@@ -46,15 +47,16 @@ class ProdukController extends Controller
     public function edit(Produk $produk)
     {
         $usaha = $produk->usaha;
+
         return view('admin.produk.edit', compact('usaha', 'produk'));
     }
 
     public function update(UpdateProdukRequest $request, Produk $produk, ImageUploadService $uploadService)
     {
         $data = $request->validated();
-        
+
         if ($produk->nama_produk !== $data['nama_produk']) {
-            $data['slug'] = Str::slug($data['nama_produk']) . '-' . Str::random(5);
+            $data['slug'] = Str::slug($data['nama_produk']).'-'.Str::random(5);
         }
 
         $produk->update($data);
@@ -73,7 +75,7 @@ class ProdukController extends Controller
     {
         $usahaId = $produk->usaha_id;
         $produk->delete();
-        
+
         return redirect()->route('admin.usaha.produk.index', $usahaId)->with('status', 'Produk berhasil dihapus.');
     }
 }

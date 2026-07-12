@@ -7,7 +7,7 @@
         <flux:sidebar sticky collapsible="mobile" class="border-e border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
             <flux:sidebar.header>
                 <flux:brand :href="route('admin.dashboard')" wire:navigate
-                    name="Portal Ekonomi Desa"
+                    name="Portal Ekonomi Desa Tejoasri"
                     class="truncate"
                 />
                 <flux:sidebar.collapse class="lg:hidden" />

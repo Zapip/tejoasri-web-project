@@ -16,6 +16,7 @@ class UsahaController extends Controller
     public function index()
     {
         $usahas = Usaha::latest()->paginate(10);
+
         return view('admin.usaha.index', compact('usahas'));
     }
 
@@ -27,7 +28,7 @@ class UsahaController extends Controller
     public function store(StoreUsahaRequest $request, ImageUploadService $uploadService)
     {
         $data = $request->validated();
-        $data['slug'] = Str::slug($data['nama_usaha']) . '-' . Str::random(5);
+        $data['slug'] = Str::slug($data['nama_usaha']).'-'.Str::random(5);
 
         $usaha = Usaha::create($data);
 
@@ -55,10 +56,10 @@ class UsahaController extends Controller
     public function update(UpdateUsahaRequest $request, Usaha $usaha, ImageUploadService $uploadService)
     {
         $data = $request->validated();
-        
+
         // Update slug only if name changed
         if ($usaha->nama_usaha !== $data['nama_usaha']) {
-            $data['slug'] = Str::slug($data['nama_usaha']) . '-' . Str::random(5);
+            $data['slug'] = Str::slug($data['nama_usaha']).'-'.Str::random(5);
         }
 
         $usaha->update($data);
@@ -78,7 +79,7 @@ class UsahaController extends Controller
     {
         // Images will be handled by a Model Observer or cascading deletes depending on PRD (we will add an Observer in Phase 4.7)
         $usaha->delete();
-        
+
         return redirect()->route('admin.usaha.index')->with('status', 'Usaha berhasil dihapus.');
     }
 }

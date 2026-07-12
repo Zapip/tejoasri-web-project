@@ -8,10 +8,10 @@ use App\Models\Media;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Intervention\Image\ImageManager;
+use Illuminate\Support\Str;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\Encoders\WebpEncoder;
-use Illuminate\Support\Str;
+use Intervention\Image\ImageManager;
 
 class ImageUploadService
 {
@@ -21,7 +21,7 @@ class ImageUploadService
      */
     public function uploadAndAttach(Model $model, UploadedFile $file, bool $isPrimary = false): Media
     {
-        $manager = new ImageManager(new Driver());
+        $manager = new ImageManager(new Driver);
         $image = $manager->decode($file);
 
         // Auto-resize if wider than 1920px to save space
@@ -31,12 +31,12 @@ class ImageUploadService
 
         // Generate safe filename
         $extension = 'webp';
-        $filename = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) 
-            . '-' . time() . '-' . Str::random(5) . '.' . $extension;
-            
+        $filename = Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME))
+            .'-'.time().'-'.Str::random(5).'.'.$extension;
+
         // Use the model's table name as the folder
         $folder = $model->getTable();
-        $path = $folder . '/' . $filename;
+        $path = $folder.'/'.$filename;
 
         // Encode as webp with 80% quality
         $encoded = $image->encode(new WebpEncoder(80));
@@ -49,7 +49,7 @@ class ImageUploadService
             'file_path' => $path,
             'is_primary' => $isPrimary,
             // Calculate sort order: put at the end
-            'sort_order' => $model->gallery()->count(),
+            'sort_order' => $model->gallery()->count('*'),
         ]);
 
         $model->gallery()->save($media);
@@ -65,7 +65,7 @@ class ImageUploadService
         if (Storage::disk('public')->exists($media->file_path)) {
             Storage::disk('public')->delete($media->file_path);
         }
-        
+
         $media->deleteOrFail();
     }
 }

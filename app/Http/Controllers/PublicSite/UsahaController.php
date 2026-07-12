@@ -23,8 +23,8 @@ class UsahaController extends Controller
 
         if ($search) {
             $query->where(function ($q) use ($search) {
-                $q->where('nama_usaha', 'like', '%' . $search . '%')
-                  ->orWhere('deskripsi', 'like', '%' . $search . '%');
+                $q->where('nama_usaha', 'like', '%'.$search.'%')
+                    ->orWhere('deskripsi', 'like', '%'.$search.'%');
             });
         }
 
@@ -37,7 +37,7 @@ class UsahaController extends Controller
     public function show($slug)
     {
         $usaha = Usaha::query()->where('slug', $slug)
-            ->with(['gallery', 'produks' => function($q) {
+            ->with(['gallery', 'produks' => function ($q) {
                 $q->where('is_available', true)->with('primaryImage');
             }])
             ->firstOrFail();

@@ -93,7 +93,7 @@ class ArticleSeeder extends Seeder
         ];
 
         foreach ($articles as $art) {
-            $art['slug'] = Str::slug($art['title']) . '-' . Str::random(5);
+            $art['slug'] = Str::slug($art['title']).'-'.Str::random(5);
             Article::create($art);
         }
     }

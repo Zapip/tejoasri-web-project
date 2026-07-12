@@ -1,11 +1,12 @@
 <?php
 
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\UsahaController;
-use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\ArticleController;
-use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\SettingController;
+use App\Http\Controllers\Admin\UsahaController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -39,5 +40,5 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::put('setting', [SettingController::class, 'update'])->name('setting.update');
 
     // Media Management
-    Route::delete('media/{media}', [\App\Http\Controllers\Admin\MediaController::class, 'destroy'])->name('media.destroy');
+    Route::delete('media/{media}', [MediaController::class, 'destroy'])->name('media.destroy');
 });

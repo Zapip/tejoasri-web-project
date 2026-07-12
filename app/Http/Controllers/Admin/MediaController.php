@@ -13,6 +13,7 @@ class MediaController extends Controller
     public function destroy(Media $media, ImageUploadService $uploadService)
     {
         $uploadService->delete($media);
+
         return back()->with('status', 'Foto berhasil dihapus.');
     }
 }

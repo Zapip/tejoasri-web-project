@@ -1,8 +1,8 @@
 <?php
 
+use App\Http\Controllers\PublicSite\ArticleController;
 use App\Http\Controllers\PublicSite\HomeController;
 use App\Http\Controllers\PublicSite\UsahaController;
-use App\Http\Controllers\PublicSite\ArticleController;
 use Illuminate\Support\Facades\Route;
 
 /*

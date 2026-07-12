@@ -20,9 +20,9 @@ class ArticleController extends Controller
 
         if ($request->filled('q')) {
             $search = $request->input('q');
-            $query->where(function($q) use ($search) {
-                $q->where('title', 'like', '%' . $search . '%')
-                  ->orWhere('content', 'like', '%' . $search . '%');
+            $query->where(function ($q) use ($search) {
+                $q->where('title', 'like', '%'.$search.'%')
+                    ->orWhere('content', 'like', '%'.$search.'%');
             });
         }
 
@@ -31,6 +31,7 @@ class ArticleController extends Controller
         }
 
         $articles = $query->latest()->paginate(10);
+
         return view('admin.article.index', compact('articles'));
     }
 
@@ -42,7 +43,7 @@ class ArticleController extends Controller
     public function store(StoreArticleRequest $request, ImageUploadService $uploadService)
     {
         $data = $request->validated();
-        $data['slug'] = Str::slug($data['title']) . '-' . Str::random(5);
+        $data['slug'] = Str::slug($data['title']).'-'.Str::random(5);
 
         $article = Article::create($data);
 
@@ -72,7 +73,7 @@ class ArticleController extends Controller
         $data = $request->validated();
 
         if ($kegiatan->title !== $data['title']) {
-            $data['slug'] = Str::slug($data['title']) . '-' . Str::random(5);
+            $data['slug'] = Str::slug($data['title']).'-'.Str::random(5);
         }
 
         $kegiatan->update($data);
@@ -90,6 +91,7 @@ class ArticleController extends Controller
     public function destroy(Article $kegiatan)
     {
         $kegiatan->deleteOrFail();
+
         return redirect()->route('admin.kegiatan.index')->with('status', 'Artikel kegiatan ekonomi berhasil dihapus.');
     }
 }
