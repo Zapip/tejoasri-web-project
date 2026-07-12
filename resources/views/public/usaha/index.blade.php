@@ -4,17 +4,23 @@
             {{-- Page Header --}}
             <div class="mb-10">
                 <h1 class="text-display-lg-mobile md:text-display-lg"
-                    style="color: var(--color-on-surface); font-style: italic;">
+                    style="color: var(--color-on-surface); font-style: italic;"
+                    data-aos="fade-up"
+                    data-aos-delay="100">
                     Direktori Usaha Desa Tejoasri
                 </h1>
-                <p class="text-body-lg mt-4" style="max-width: 520px; color: var(--color-text-body);">
+                <p class="text-body-lg mt-4" style="max-width: 520px; color: var(--color-text-body);"
+                    data-aos="fade-up"
+                    data-aos-delay="200">
                     Temukan berbagai potensi usaha lokal dan dukung pertumbuhan ekonomi kreatif masyarakat Desa
                     Tejoasri.
                 </p>
             </div>
 
             {{-- Filter Tabs & Search --}}
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10"
+                data-aos="fade-up"
+                data-aos-delay="300">
                 <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-2 md:pb-0">
                     <a href="{{ route('usaha.index') }}"
                         class="filter-chip {{ $activeFilter === 'semua' ? 'filter-chip-active' : '' }} whitespace-nowrap">
@@ -61,8 +67,12 @@
                 </div>
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    @foreach($usahas as $usaha)
-                        <a href="{{ route('usaha.show', $usaha->slug) }}" class="card no-underline group block">
+                    @foreach($usahas as $index => $usaha)
+                        <a href="{{ route('usaha.show', $usaha->slug) }}" 
+                           class="card no-underline group block"
+                           data-aos="fade-up"
+                           data-aos-delay="{{ 100 * (($index % 3) + 1) }}"
+                           data-aos-offset="50">
                             {{-- Card Image --}}
                             <div class="w-full aspect-16/10 overflow-hidden relative"
                                 style="background-color: var(--color-surface-container-high);">
@@ -123,22 +133,26 @@
 
             {{-- Banner Ajakan --}}
             <div class="mt-20 relative overflow-hidden rounded-3xl text-white p-8 md:p-12 lg:p-16 flex flex-col md:flex-row items-center justify-between gap-8 shadow-lg"
-                style="background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{{ asset('banner-usaha.webp') }}'); background-size: cover; background-position: center; background-repeat: no-repeat; background-color: var(--color-primary-container);">
+                style="background-image: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('{{ asset('banner-usaha.webp') }}'); background-size: cover; background-position: center; background-repeat: no-repeat; background-color: var(--color-primary-container);"
+                data-aos="fade-up">
                 <div class="max-w-2xl">
                     <span
-                        class="text-xs font-semibold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full text-white">
+                        class="text-xs font-semibold uppercase tracking-wider bg-white/20 px-3 py-1 rounded-full text-white inline-block"
+                        data-aos="fade-up" data-aos-delay="100">
                         Gabung Direktori
                     </span>
                     <h2 class="text-3xl md:text-4xl mt-4 font-bold leading-tight"
-                        style="font-family: 'Plus Jakarta Sans', sans-serif;">
+                        style="font-family: 'Plus Jakarta Sans', sans-serif;"
+                        data-aos="fade-up" data-aos-delay="200">
                         Miliki Usaha di Desa {{ $site_setting->nama_desa }}?<br class="hidden sm:inline"> Daftarkan Sekarang!
                     </h2>
-                    <p class="text-base md:text-lg mt-4 text-zinc-100 opacity-90 leading-relaxed">
+                    <p class="text-base md:text-lg mt-4 text-zinc-100 opacity-90 leading-relaxed"
+                        data-aos="fade-up" data-aos-delay="300">
                         Tingkatkan jangkauan pasar dan kenalkan produk unggulan Anda ke masyarakat luas. Daftarkan usaha
                         Anda ke dalam Portal Ekonomi Desa melalui operator kami. Gratis tanpa dipungut biaya!
                     </p>
                 </div>
-                <div class="shrink-0 w-full md:w-auto">
+                <div class="shrink-0 w-full md:w-auto" data-aos="fade-up" data-aos-delay="400">
                     <a href="https://wa.me/{{ $site_setting->operator_whatsapp }}?text={{ rawurlencode('Halo Operator Desa '.$site_setting->nama_desa.', saya ingin mendaftarkan usaha saya ke website Portal Ekonomi.') }}"
                         target="_blank"
                         class="btn btn-whatsapp btn-lg flex items-center justify-center gap-3 hover:scale-105 active:scale-95 transition-all shadow-md w-full md:w-auto">

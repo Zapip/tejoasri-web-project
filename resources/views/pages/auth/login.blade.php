@@ -1,5 +1,5 @@
 <x-layouts::auth :title="__('Masuk')">
-    <div class="flex flex-col gap-6">
+    <section class="flex flex-col gap-6">
         <x-auth-header :title="__('Portal Operator Desa')" :description="__('Masukkan email dan password Anda')" />
 
         <!-- Session Status -->
@@ -48,5 +48,5 @@
                 </flux:button>
             </div>
         </form>
-    </div>
+    </section>
 </x-layouts::auth>

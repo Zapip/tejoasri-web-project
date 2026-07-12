@@ -55,53 +55,58 @@
                 {{-- Left: Main Info --}}
                 <div class="lg:col-span-2 bg-white rounded-xl p-8 md:p-10" style="box-shadow: var(--shadow-lg); margin-top: -60px;">
                     {{-- Category Badge --}}
-                    <span class="badge {{ $usaha->kategori === 'bumdes' ? 'badge-bumdes' : 'badge-umkm' }} mb-4">
+                    <span class="badge {{ $usaha->kategori === 'bumdes' ? 'badge-bumdes' : 'badge-umkm' }} mb-4 inline-block"
+                        data-aos="fade-up" data-aos-delay="100">
                         {{ $usaha->kategori === 'bumdes' ? 'BUMDes' : 'UMKM' }}
                     </span>
 
                     {{-- Title --}}
-                    <h1 class="text-display-lg-mobile md:text-display-lg mb-3" style="color: var(--color-on-surface);">
+                    <h1 class="text-display-lg-mobile md:text-display-lg mb-3" style="color: var(--color-on-surface);"
+                        data-aos="fade-up" data-aos-delay="200">
                         {{ $usaha->nama_usaha }}
                     </h1>
 
                     {{-- Pengelola --}}
                     @if($usaha->pengelola)
-                        <p class="text-body-md mb-6" style="color: var(--color-text-muted);">
+                        <p class="text-body-md mb-6" style="color: var(--color-text-muted);"
+                            data-aos="fade-up" data-aos-delay="300">
                             Dikelola oleh: <span class="font-medium" style="color: var(--color-on-surface);">{{ $usaha->pengelola }}</span>
                         </p>
                     @endif
 
                     {{-- Description --}}
                     @if($usaha->deskripsi)
-                        @if(strlen(strip_tags($usaha->deskripsi)) > 300)
-                            <article class="prose prose-zinc dark:prose-invert max-w-none mb-8" x-data="{ expanded: false }">
-                                <div class="relative">
-                                    <div :class="expanded ? 'max-h-none pb-4' : 'max-h-[200px] overflow-hidden'" class="text-body-lg transition-all duration-300" style="color: var(--color-text-body); line-height: 1.8;">
-                                        {!! $usaha->deskripsi !!}
+                        <div data-aos="fade-up" data-aos-delay="400">
+                            @if(strlen(strip_tags($usaha->deskripsi)) > 300)
+                                <article class="prose prose-zinc dark:prose-invert max-w-none mb-8" x-data="{ expanded: false }">
+                                    <div class="relative">
+                                        <div :class="expanded ? 'max-h-none pb-4' : 'max-h-[200px] overflow-hidden'" class="text-body-lg transition-all duration-300" style="color: var(--color-text-body); line-height: 1.8;">
+                                            {!! $usaha->deskripsi !!}
+                                        </div>
+                                        
+                                        {{-- Gradient Overlay --}}
+                                        <div x-show="!expanded" class="absolute bottom-0 left-0 w-full h-24 bg-linear-to-t from-white dark:from-zinc-900 to-transparent pointer-events-none"></div>
                                     </div>
                                     
-                                    {{-- Gradient Overlay --}}
-                                    <div x-show="!expanded" class="absolute bottom-0 left-0 w-full h-24 bg-linear-to-t from-white dark:from-zinc-900 to-transparent pointer-events-none"></div>
-                                </div>
-                                
-                                <button @click="expanded = !expanded" class="mt-2 text-sm font-semibold flex items-center gap-1 hover:opacity-80 transition-opacity" style="color: var(--color-primary);">
-                                    <span x-text="expanded ? 'Tampilkan Lebih Sedikit' : 'Baca Selengkapnya'"></span>
-                                    <svg xmlns="http://www.w3.org/2000/svg" :class="expanded ? 'rotate-180' : ''" class="h-4 w-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                                    </svg>
-                                </button>
-                            </article>
-                        @else
-                            <article class="prose prose-zinc dark:prose-invert max-w-none mb-8">
-                                <div class="text-body-lg" style="color: var(--color-text-body); line-height: 1.8;">
-                                    {!! $usaha->deskripsi !!}
-                                </div>
-                            </article>
-                        @endif
+                                    <button @click="expanded = !expanded" class="mt-2 text-sm font-semibold flex items-center gap-1 hover:opacity-80 transition-opacity" style="color: var(--color-primary);">
+                                        <span x-text="expanded ? 'Tampilkan Lebih Sedikit' : 'Baca Selengkapnya'"></span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" :class="expanded ? 'rotate-180' : ''" class="h-4 w-4 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                        </svg>
+                                    </button>
+                                </article>
+                            @else
+                                <article class="prose prose-zinc dark:prose-invert max-w-none mb-8">
+                                    <div class="text-body-lg" style="color: var(--color-text-body); line-height: 1.8;">
+                                        {!! $usaha->deskripsi !!}
+                                    </div>
+                                </article>
+                            @endif
+                        </div>
                     @endif
 
                     {{-- Action Buttons --}}
-                    <div class="flex flex-wrap items-center gap-3">
+                    <div class="flex flex-wrap items-center gap-3" data-aos="fade-up" data-aos-delay="500">
                         @if($usaha->kontak_wa)
                             @php
                                 $wa = preg_replace('/^0/', '62', preg_replace('/[^0-9]/', '', $usaha->kontak_wa));
@@ -126,12 +131,13 @@
                 </div>
 
                 {{-- Right: Location Card --}}
-                <div class="lg:col-span-1">
+                <div class="lg:col-span-1" data-aos="fade-up" data-aos-delay="300" data-aos-offset="50">
                     <div class="bg-white rounded-xl p-6 sticky top-24" style="box-shadow: var(--shadow-md);">
-                        <h3 class="text-title-lg mb-5 font-semibold" style="color: var(--color-on-surface);">Informasi Lokasi</h3>
+                        <h3 class="text-title-lg mb-5 font-semibold" style="color: var(--color-on-surface);"
+                            data-aos="fade-up" data-aos-delay="100">Informasi Lokasi</h3>
 
                         @if($usaha->alamat)
-                            <div class="flex items-start gap-3 mb-5">
+                            <div class="flex items-start gap-3 mb-5" data-aos="fade-up" data-aos-delay="200">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mt-0.5 shrink-0" style="color: var(--color-primary-container);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
@@ -141,14 +147,16 @@
                         @endif
 
                         @if($usaha->map_url)
-                            <a href="{{ $usaha->map_url }}" target="_blank"
-                               class="btn btn-secondary w-full mt-2"
-                               style="border-color: var(--color-outline-variant); color: var(--color-on-surface);">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>
-                                </svg>
-                                Lihat di Google Maps
-                            </a>
+                            <div data-aos="fade-up" data-aos-delay="300">
+                                <a href="{{ $usaha->map_url }}" target="_blank"
+                                   class="btn btn-secondary w-full mt-2"
+                                   style="border-color: var(--color-outline-variant); color: var(--color-on-surface);">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                    Lihat di Google Maps
+                                </a>
+                            </div>
                         @endif
                     </div>
                 </div>
@@ -184,8 +192,11 @@
                     </div>
                 @else
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                        @foreach($usaha->produks as $produk)
-                            <div class="card overflow-hidden group">
+                        @foreach($usaha->produks as $index => $produk)
+                            <div class="card overflow-hidden group"
+                                 data-aos="fade-up"
+                                 data-aos-delay="{{ 100 * (($index % 3) + 1) }}"
+                                 data-aos-offset="50">
                                 {{-- Product Image --}}
                                 <div class="w-full aspect-video overflow-hidden" style="background-color: var(--color-surface-container-low);">
                                     @if($produk->primaryImage)

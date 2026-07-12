@@ -5,13 +5,36 @@ declare(strict_types=1);
 namespace App\Http\Controllers\PublicSite;
 
 use App\Http\Controllers\Controller;
+use App\Models\Article;
+use App\Models\Produk;
+use App\Models\Slider;
+use App\Models\Usaha;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
     public function index(): View
     {
-        // Data akan diagregasi di Fase 4.6 (beranda)
-        return view('public.home');
+        $totalBumdes = Usaha::query()->where('kategori', 'bumdes')->count('*');
+        $totalUmkm = Usaha::query()->where('kategori', 'umkm')->count('*');
+        $totalProduk = Produk::query()->count('*');
+
+        // Fetch 3 latest businesses as featured/highlighted businesses
+        $featuredUsahas = Usaha::query()->with('primaryImage')->latest()->take(3)->get();
+
+        // Fetch 3 latest published articles
+        $latestArticles = Article::query()->where('status', 'published')->with('primaryImage')->latest()->take(3)->get();
+
+        // Fetch active sliders ordered by sort_order
+        $sliders = Slider::query()->where('is_active', true)->with('primaryImage')->orderBy('sort_order')->get();
+
+        return view('public.home', compact(
+            'totalBumdes',
+            'totalUmkm',
+            'totalProduk',
+            'featuredUsahas',
+            'latestArticles',
+            'sliders'
+        ));
     }
 }

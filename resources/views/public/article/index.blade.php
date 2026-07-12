@@ -3,16 +3,19 @@
         <div class="container-page">
             {{-- Page Header --}}
             <div class="mb-10">
-                <h1 class="text-display-lg-mobile md:text-display-lg" style="color: var(--color-on-surface); font-style: italic;">
+                <h1 class="text-display-lg-mobile md:text-display-lg" style="color: var(--color-on-surface); font-style: italic;"
+                    data-aos="fade-up" data-aos-delay="100">
                     Kegiatan Ekonomi & Kabar Desa
                 </h1>
-                <p class="text-body-lg mt-4" style="max-width: 540px; color: var(--color-text-body);">
+                <p class="text-body-lg mt-4" style="max-width: 540px; color: var(--color-text-body);"
+                    data-aos="fade-up" data-aos-delay="200">
                     Ikuti perkembangan terbaru, program pemberdayaan, berita penting, serta agenda ekonomi warga Desa Tejoasri.
                 </p>
             </div>
 
             {{-- Filter Tabs & Search --}}
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10"
+                data-aos="fade-up" data-aos-delay="300">
                 <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-2 md:pb-0">
                     <a href="{{ route('kegiatan.index') }}"
                        class="filter-chip {{ $activeFilter === 'semua' ? 'filter-chip-active' : '' }} whitespace-nowrap">
@@ -59,8 +62,13 @@
                 </div>
             @else
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    @foreach($articles as $article)
-                        <x-public.article-card :article="$article" />
+                    @foreach($articles as $index => $article)
+                        <x-public.article-card 
+                            :article="$article" 
+                            data-aos="fade-up" 
+                            data-aos-delay="{{ 100 * (($index % 3) + 1) }}"
+                            data-aos-offset="50"
+                        />
                     @endforeach
                 </div>
 

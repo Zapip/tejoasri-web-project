@@ -74,7 +74,7 @@ class ProdukController extends Controller
     public function destroy(Produk $produk)
     {
         $usahaId = $produk->usaha_id;
-        $produk->delete();
+        $produk->deleteOrFail();
 
         return redirect()->route('admin.usaha.produk.index', $usahaId)->with('status', 'Produk berhasil dihapus.');
     }

@@ -15,7 +15,7 @@ class UsahaController extends Controller
 {
     public function index()
     {
-        $usahas = Usaha::latest()->paginate(10);
+        $usahas = Usaha::latest('id')->paginate(10);
 
         return view('admin.usaha.index', compact('usahas'));
     }
@@ -78,7 +78,7 @@ class UsahaController extends Controller
     public function destroy(Usaha $usaha)
     {
         // Images will be handled by a Model Observer or cascading deletes depending on PRD (we will add an Observer in Phase 4.7)
-        $usaha->delete();
+        $usaha->deleteOrFail();
 
         return redirect()->route('admin.usaha.index')->with('status', 'Usaha berhasil dihapus.');
     }

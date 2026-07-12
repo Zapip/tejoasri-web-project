@@ -30,6 +30,10 @@
                     <flux:sidebar.item icon="newspaper" :href="route('admin.kegiatan.index')" :current="request()->routeIs('admin.kegiatan.*')" wire:navigate>
                         {{ __('Kegiatan Ekonomi') }}
                     </flux:sidebar.item>
+
+                    <flux:sidebar.item icon="photo" :href="route('admin.slider.index')" :current="request()->routeIs('admin.slider.*')" wire:navigate>
+                        {{ __('Slide Hero') }}
+                    </flux:sidebar.item>
                 </flux:sidebar.group>
 
                 {{-- Pengaturan --}}

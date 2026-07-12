@@ -6,6 +6,7 @@ namespace App\Models\Traits;
 
 use App\Models\Media;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 trait HasGallery
 {
@@ -20,7 +21,7 @@ trait HasGallery
     /**
      * Get the primary media.
      */
-    public function primaryImage()
+    public function primaryImage(): MorphOne
     {
         return $this->morphOne(Media::class, 'imageable')->where('is_primary', true);
     }

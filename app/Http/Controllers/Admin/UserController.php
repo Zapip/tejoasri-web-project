@@ -65,7 +65,7 @@ class UserController extends Controller
                 ->with('error', __('Anda tidak dapat menghapus akun Anda sendiri yang sedang digunakan.'));
         }
 
-        $user->delete();
+        $user->deleteOrFail();
 
         return redirect()->route('admin.user.index')
             ->with('success', __('Akun operator berhasil dihapus.'));

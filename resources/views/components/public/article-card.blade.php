@@ -1,6 +1,6 @@
 @props(['article'])
 
-<article class="card overflow-hidden group flex flex-col h-full bg-white rounded-lg transition-transform duration-300 hover:-translate-y-1" style="box-shadow: 0px 4px 12px rgba(27, 94, 59, 0.05);">
+<article class="card overflow-hidden group flex flex-col h-full bg-white rounded-lg transition-transform duration-300 hover:-translate-y-1" style="box-shadow: 0px 4px 12px rgba(27, 94, 59, 0.05);" {{ $attributes }}>
     {{-- Card Image --}}
     <div class="relative w-full aspect-video overflow-hidden bg-zinc-100">
         @if($article->primaryImage)
