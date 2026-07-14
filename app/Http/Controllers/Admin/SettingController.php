@@ -14,14 +14,14 @@ class SettingController extends Controller
 {
     public function edit(): View
     {
-        $setting = Setting::first() ?? new Setting;
+        $setting = Setting::first();
 
         return view('admin.setting.edit', compact('setting'));
     }
 
     public function update(UpdateSettingRequest $request): RedirectResponse
     {
-        $setting = Setting::first() ?? new Setting;
+        $setting = Setting::first();
         $setting->fill($request->validated());
         $setting->save();
 

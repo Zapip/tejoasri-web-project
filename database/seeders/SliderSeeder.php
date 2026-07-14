@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Models\Slider;
 use App\Models\Media;
+use App\Models\Slider;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
@@ -62,11 +62,11 @@ class SliderSeeder extends Seeder
             $srcPath = public_path($imageName);
             if (file_exists($srcPath)) {
                 $destFolder = 'sliders';
-                $destPath = $destFolder . '/' . $imageName;
-                
+                $destPath = $destFolder.'/'.$imageName;
+
                 // Ensure directory exists
                 Storage::disk('public')->makeDirectory($destFolder);
-                
+
                 // Copy file contents
                 Storage::disk('public')->put($destPath, file_get_contents($srcPath));
 

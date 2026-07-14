@@ -17,7 +17,7 @@ class SliderController extends Controller
      */
     public function index()
     {
-        $sliders = Slider::latest("id")->paginate(10);
+        $sliders = Slider::latest('id')->paginate(10);
 
         return view('admin.slider.index', compact('sliders'));
     }
