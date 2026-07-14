@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\PublicSite\ArticleController;
 use App\Http\Controllers\PublicSite\HomeController;
+use App\Http\Controllers\PublicSite\SitemapController;
 use App\Http\Controllers\PublicSite\UsahaController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +21,14 @@ Route::prefix('kegiatan')->name('kegiatan.')->group(function () {
     Route::get('/', [ArticleController::class, 'index'])->name('index');
     Route::get('/{article:slug}', [ArticleController::class, 'show'])->name('show');
 });
+
+/*
+|--------------------------------------------------------------------------
+| SEO Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 /*
 |--------------------------------------------------------------------------

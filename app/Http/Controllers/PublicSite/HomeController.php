@@ -28,13 +28,17 @@ class HomeController extends Controller
         // Fetch active sliders ordered by sort_order
         $sliders = Slider::query()->where('is_active', true)->with('primaryImage')->orderBy('sort_order')->get();
 
+        // SEO meta
+        $title = 'Beranda';
+
         return view('public.home', compact(
             'totalBumdes',
             'totalUmkm',
             'totalProduk',
             'featuredUsahas',
             'latestArticles',
-            'sliders'
+            'sliders',
+            'title'
         ));
     }
 }

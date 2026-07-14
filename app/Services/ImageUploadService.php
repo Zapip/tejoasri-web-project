@@ -59,13 +59,11 @@ class ImageUploadService
 
     /**
      * Delete an image from storage and database.
+     *
+     * Physical file removal is handled by MediaObserver@deleting.
      */
     public function delete(Media $media): void
     {
-        if (Storage::disk('public')->exists($media->file_path)) {
-            Storage::disk('public')->delete($media->file_path);
-        }
-
         $media->deleteOrFail();
     }
 }

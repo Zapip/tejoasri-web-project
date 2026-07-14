@@ -79,13 +79,9 @@ class SliderController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Slider $slider, ImageUploadService $uploadService)
+    public function destroy(Slider $slider)
     {
-        // Delete associated gallery files
-        foreach ($slider->gallery as $media) {
-            $uploadService->delete($media);
-        }
-
+        // Media files auto-deleted via HasGallery trait + MediaObserver
         $slider->deleteOrFail();
 
         return redirect()->route('admin.slider.index')->with('status', 'Slide hero berhasil dihapus.');

@@ -7,6 +7,8 @@ namespace App\Http\Controllers\PublicSite;
 use App\Http\Controllers\Controller;
 use App\Models\Article;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ArticleController extends Controller
@@ -31,7 +33,11 @@ class ArticleController extends Controller
 
         $articles = $query->with('primaryImage')->latest()->paginate(9);
 
-        return view('public.article.index', compact('articles', 'activeFilter'));
+        // SEO
+        $title = 'Kegiatan Ekonomi & Kabar Desa';
+        $meta_description = 'Berita, event, dan dokumentasi kegiatan ekonomi Desa Tejoasri. Ikuti perkembangan usaha dan program pemberdayaan desa.';
+
+        return view('public.article.index', compact('articles', 'activeFilter', 'title', 'meta_description'));
     }
 
     public function show(Article $article): View
@@ -50,6 +56,15 @@ class ArticleController extends Controller
             ->take(3)
             ->get();
 
-        return view('public.article.show', compact('article', 'recentArticles'));
+        // SEO — dynamic from article data
+        $title = $article->title;
+        $meta_description = Str::limit(strip_tags($article->content ?? ''), 160, '...')
+            ?: 'Baca artikel '.$article->title.' dari Portal Ekonomi Desa Tejoasri.';
+        $meta_image = $article->primaryImage
+            ? url(Storage::url($article->primaryImage->file_path))
+            : null;
+        $meta_og_type = 'article';
+
+        return view('public.article.show', compact('article', 'recentArticles', 'title', 'meta_description', 'meta_image', 'meta_og_type'));
     }
 }

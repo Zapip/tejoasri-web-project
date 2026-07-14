@@ -7,6 +7,8 @@ namespace App\Http\Controllers\PublicSite;
 use App\Http\Controllers\Controller;
 use App\Models\Usaha;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class UsahaController extends Controller
 {
@@ -31,7 +33,11 @@ class UsahaController extends Controller
         $usahas = $query->paginate(12)->withQueryString();
         $activeFilter = $kategori ?? 'semua';
 
-        return view('public.usaha.index', compact('usahas', 'activeFilter', 'search'));
+        // SEO
+        $title = 'Direktori Usaha Desa';
+        $meta_description = 'Jelajahi unit usaha BUMDes dan UMKM di Desa Tejoasri. Temukan produk lokal berkualitas dari pelaku usaha desa.';
+
+        return view('public.usaha.index', compact('usahas', 'activeFilter', 'search', 'title', 'meta_description'));
     }
 
     public function show($slug)
@@ -42,6 +48,15 @@ class UsahaController extends Controller
             }])
             ->firstOrFail();
 
-        return view('public.usaha.show', compact('usaha'));
+        // SEO — dynamic from usaha data
+        $title = $usaha->nama_usaha;
+        $meta_description = Str::limit(strip_tags($usaha->deskripsi ?? ''), 160, '...')
+            ?: 'Detail usaha '.$usaha->nama_usaha.' di Desa Tejoasri.';
+        $meta_image = $usaha->primaryImage
+            ? url(Storage::url($usaha->primaryImage->file_path))
+            : null;
+        $meta_og_type = 'article';
+
+        return view('public.usaha.show', compact('usaha', 'title', 'meta_description', 'meta_image', 'meta_og_type'));
     }
 }
