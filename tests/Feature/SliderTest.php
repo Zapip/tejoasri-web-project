@@ -39,9 +39,7 @@ test('operator can create slider', function () {
             'title' => 'New Title',
             'description' => 'New Desc',
             'button_primary_label' => 'Btn 1',
-            'button_primary_url' => '/path1',
             'button_secondary_label' => 'Btn 2',
-            'button_secondary_url' => '/path2',
             'sort_order' => 5,
             'is_active' => 1,
             'image' => $image,
@@ -51,6 +49,8 @@ test('operator can create slider', function () {
     $this->assertDatabaseHas('sliders', [
         'title' => 'New Title',
         'sort_order' => 5,
+        'button_primary_url' => '/usaha',
+        'button_secondary_url' => '/kegiatan',
     ]);
 
     $slider = Slider::where('title', 'New Title')->first();

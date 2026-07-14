@@ -84,7 +84,7 @@
                                             <flux:button size="sm" variant="ghost" icon="trash" class="text-rose-500 hover:text-rose-600 dark:hover:text-rose-400"></flux:button>
                                         </flux:modal.trigger>
 
-                                        <flux:modal :name="'delete-slider-' . $slider->id" class="min-w-[22rem]">
+                                        <flux:modal :name="'delete-slider-' . $slider->id" class="min-w-88">
                                             <form method="POST" action="{{ route('admin.slider.destroy', $slider->id) }}" class="space-y-6">
                                                 @csrf
                                                 @method('DELETE')

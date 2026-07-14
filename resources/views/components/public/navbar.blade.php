@@ -43,26 +43,74 @@
 
         {{-- Mobile Toggle --}}
         <button
-            class="md:hidden p-2 rounded-md"
+            id="mobile-menu-btn"
+            class="md:hidden p-2 rounded-md focus:outline-none flex items-center justify-center w-10 h-10"
             style="color: var(--color-on-surface);"
-            onclick="document.getElementById('mobile-menu').classList.toggle('hidden')"
             aria-label="Toggle menu"
+            aria-expanded="false"
         >
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="4" x2="20" y1="12" y2="12"/>
-                <line x1="4" x2="20" y1="6" y2="6"/>
-                <line x1="4" x2="20" y1="18" y2="18"/>
-            </svg>
+            <div class="relative w-6 h-6 flex items-center justify-center">
+                <span id="hamburger-line-1" class="block w-6 h-0.5 bg-current rounded absolute transition-all duration-300 ease-in-out transform -translate-y-1.5"></span>
+                <span id="hamburger-line-2" class="block w-6 h-0.5 bg-current rounded absolute transition-all duration-300 ease-in-out"></span>
+                <span id="hamburger-line-3" class="block w-6 h-0.5 bg-current rounded absolute transition-all duration-300 ease-in-out transform translate-y-1.5"></span>
+            </div>
         </button>
     </div>
 
     {{-- Mobile Menu --}}
-    <div id="mobile-menu" class="hidden md:hidden border-t" style="background-color: var(--color-surface-container-lowest); border-color: var(--color-border);">
+    <div id="mobile-menu" class="md:hidden border-t overflow-hidden transition-all duration-300 ease-in-out max-h-0 opacity-0 pointer-events-none" style="background-color: var(--color-surface-container-lowest); border-color: transparent;">
         <div class="container-page py-4 flex flex-col gap-3">
-            <a href="{{ route('home') }}" class="text-label-md py-2 no-underline" style="color: var(--color-text-body);">Beranda</a>
-            <a href="{{ route('usaha.index') }}" class="text-label-md py-2 no-underline" style="color: var(--color-text-body);">Usaha</a>
-            <a href="{{ route('kegiatan.index') }}" class="text-label-md py-2 no-underline" style="color: var(--color-text-body);">Kegiatan Ekonomi</a>
+            <a href="{{ route('home') }}" class="text-label-md py-2 no-underline transition-colors duration-200" style="color: var(--color-text-body);">Beranda</a>
+            <a href="{{ route('usaha.index') }}" class="text-label-md py-2 no-underline transition-colors duration-200" style="color: var(--color-text-body);">Usaha</a>
+            <a href="{{ route('kegiatan.index') }}" class="text-label-md py-2 no-underline transition-colors duration-200" style="color: var(--color-text-body);">Kegiatan Ekonomi</a>
             {{-- <a href="{{ route('login') }}" class="btn btn-secondary btn-sm mt-2 text-center">Login Admin</a> --}}
         </div>
     </div>
 </nav>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const line1 = document.getElementById('hamburger-line-1');
+        const line2 = document.getElementById('hamburger-line-2');
+        const line3 = document.getElementById('hamburger-line-3');
+
+        if (btn && menu && line1 && line2 && line3) {
+            btn.addEventListener('click', () => {
+                const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+                btn.setAttribute('aria-expanded', !isExpanded);
+
+                if (!isExpanded) {
+                    // Open Menu
+                    menu.classList.remove('max-h-0', 'opacity-0', 'pointer-events-none');
+                    menu.classList.add('max-h-60', 'opacity-100', 'pointer-events-auto');
+                    menu.style.borderColor = 'var(--color-border)';
+
+                    // Animate Hamburger to X
+                    line1.classList.remove('-translate-y-1.5');
+                    line1.classList.add('translate-y-0', 'rotate-45');
+
+                    line2.classList.add('opacity-0');
+
+                    line3.classList.remove('translate-y-1.5');
+                    line3.classList.add('translate-y-0', '-rotate-45');
+                } else {
+                    // Close Menu
+                    menu.classList.remove('max-h-60', 'opacity-100', 'pointer-events-auto');
+                    menu.classList.add('max-h-0', 'opacity-0', 'pointer-events-none');
+                    menu.style.borderColor = 'transparent';
+
+                    // Animate Hamburger back to default
+                    line1.classList.remove('translate-y-0', 'rotate-45');
+                    line1.classList.add('-translate-y-1.5');
+
+                    line2.classList.remove('opacity-0');
+
+                    line3.classList.remove('translate-y-0', '-rotate-45');
+                    line3.classList.add('translate-y-1.5');
+                }
+            });
+        }
+    });
+</script>

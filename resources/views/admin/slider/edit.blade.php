@@ -36,19 +36,15 @@
                 </div>
 
                 <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6">
-                    <flux:heading size="lg" class="mb-4">{{ __('Tombol Utama (Primary Button)') }}</flux:heading>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <flux:input name="button_primary_label" :label="__('Label Tombol Utama')" placeholder="Contoh: Jelajahi Direktori Usaha" :value="old('button_primary_label', $slider->button_primary_label)" />
-                        <flux:input name="button_primary_url" :label="__('Link/URL Tombol Utama')" placeholder="Contoh: /usaha atau link lengkap" :value="old('button_primary_url', $slider->button_primary_url)" />
-                    </div>
+                    <flux:heading size="lg" class="mb-2">{{ __('Tombol Utama (Mengarahkan ke /usaha)') }}</flux:heading>
+                    <flux:text class="mb-4" size="sm">{{ __('Nama/label untuk tombol utama yang akan mengarahkan pengunjung ke halaman Direktori Usaha.') }}</flux:text>
+                    <flux:input name="button_primary_label" :label="__('Nama Tombol Utama')" placeholder="Contoh: Jelajahi Direktori Usaha" :value="old('button_primary_label', $slider->button_primary_label)" />
                 </div>
 
                 <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6">
-                    <flux:heading size="lg" class="mb-4">{{ __('Tombol Kedua (Secondary Button)') }}</flux:heading>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <flux:input name="button_secondary_label" :label="__('Label Tombol Kedua')" placeholder="Contoh: Berita Kegiatan" :value="old('button_secondary_label', $slider->button_secondary_label)" />
-                        <flux:input name="button_secondary_url" :label="__('Link/URL Tombol Kedua')" placeholder="Contoh: /kegiatan atau link lengkap" :value="old('button_secondary_url', $slider->button_secondary_url)" />
-                    </div>
+                    <flux:heading size="lg" class="mb-2">{{ __('Tombol Kedua (Mengarahkan ke /kegiatan)') }}</flux:heading>
+                    <flux:text class="mb-4" size="sm">{{ __('Nama/label untuk tombol kedua yang akan mengarahkan pengunjung ke halaman Kegiatan Ekonomi.') }}</flux:text>
+                    <flux:input name="button_secondary_label" :label="__('Nama Tombol Kedua')" placeholder="Contoh: Berita Kegiatan" :value="old('button_secondary_label', $slider->button_secondary_label)" />
                 </div>
 
                 <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -65,7 +61,7 @@
                 <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6">
                     <flux:label class="mb-2">{{ __('Gambar Latar Belakang Slide Saat Ini') }}</flux:label>
                     @if ($slider->primaryImage)
-                        <div class="mb-4 relative w-full md:w-80 aspect-16/9 overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-700">
+                        <div class="mb-4 relative w-full md:w-80 aspect-video overflow-hidden rounded-xl border border-zinc-200 dark:border-zinc-700">
                             <img src="{{ Storage::url($slider->primaryImage->file_path) }}" class="w-full h-full object-cover" alt="Current Image">
                         </div>
                     @endif
