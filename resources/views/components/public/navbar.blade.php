@@ -22,6 +22,11 @@
                style="color: {{ request()->routeIs('usaha.*') ? 'var(--color-primary-container)' : 'var(--color-text-body)' }}; {{ request()->routeIs('usaha.*') ? 'text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;' : '' }}">
                 Usaha
             </a>
+            <a href="{{ route('produk.index') }}"
+               class="text-label-md no-underline transition-colors duration-200 {{ request()->routeIs('produk.*') ? 'font-bold' : '' }}"
+               style="color: {{ request()->routeIs('produk.*') ? 'var(--color-primary-container)' : 'var(--color-text-body)' }}; {{ request()->routeIs('produk.*') ? 'text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;' : '' }}">
+                Produk
+            </a>
             <a href="{{ route('kegiatan.index') }}"
                class="text-label-md no-underline transition-colors duration-200 {{ request()->routeIs('kegiatan.*') ? 'font-bold' : '' }}"
                style="color: {{ request()->routeIs('kegiatan.*') ? 'var(--color-primary-container)' : 'var(--color-text-body)' }}; {{ request()->routeIs('kegiatan.*') ? 'text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px;' : '' }}">
@@ -62,6 +67,7 @@
         <div class="container-page py-4 flex flex-col gap-3">
             <a href="{{ route('home') }}" class="text-label-md py-2 no-underline transition-colors duration-200" style="color: var(--color-text-body);">Beranda</a>
             <a href="{{ route('usaha.index') }}" class="text-label-md py-2 no-underline transition-colors duration-200" style="color: var(--color-text-body);">Usaha</a>
+            <a href="{{ route('produk.index') }}" class="text-label-md py-2 no-underline transition-colors duration-200" style="color: var(--color-text-body);">Produk</a>
             <a href="{{ route('kegiatan.index') }}" class="text-label-md py-2 no-underline transition-colors duration-200" style="color: var(--color-text-body);">Kegiatan Ekonomi</a>
             {{-- <a href="{{ route('login') }}" class="btn btn-secondary btn-sm mt-2 text-center">Login Admin</a> --}}
         </div>

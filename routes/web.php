@@ -4,6 +4,7 @@ use App\Http\Controllers\PublicSite\ArticleController;
 use App\Http\Controllers\PublicSite\HomeController;
 use App\Http\Controllers\PublicSite\SitemapController;
 use App\Http\Controllers\PublicSite\UsahaController;
+use App\Http\Controllers\PublicSite\ProdukController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +17,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/usaha', [UsahaController::class, 'index'])->name('usaha.index');
 Route::get('/usaha/{slug}', [UsahaController::class, 'show'])->name('usaha.show');
+
+Route::get('/produk', [ProdukController::class, 'index'])->name('produk.index');
 
 Route::prefix('kegiatan')->name('kegiatan.')->group(function () {
     Route::get('/', [ArticleController::class, 'index'])->name('index');

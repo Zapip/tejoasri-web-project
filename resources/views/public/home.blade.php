@@ -111,7 +111,7 @@
                 <div class="bg-white p-8 rounded-2xl flex flex-col justify-between border border-zinc-200/60 shadow-md transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="400">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">
-                            Budidaya Air Tawar
+                            Petani Keramba
                         </span>
                         <h3 class="text-4xl md:text-5xl mt-6 font-bold text-zinc-900 tracking-tight" id="stat-keramba" data-target="{{ $totalKeramba }}">
                             0

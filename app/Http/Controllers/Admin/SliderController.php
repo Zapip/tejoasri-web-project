@@ -37,8 +37,8 @@ class SliderController extends Controller
     {
         $data = $request->validated();
         $data['is_active'] = $request->boolean('is_active');
-        $data['button_primary_url'] = '/usaha';
-        $data['button_secondary_url'] = '/kegiatan';
+        $data['button_primary_url'] = $request->input('button_primary_url') ?: '/usaha';
+        $data['button_secondary_url'] = $request->input('button_secondary_url') ?: '/kegiatan';
 
         $slider = Slider::create($data);
 
@@ -64,8 +64,8 @@ class SliderController extends Controller
     {
         $data = $request->validated();
         $data['is_active'] = $request->boolean('is_active');
-        $data['button_primary_url'] = '/usaha';
-        $data['button_secondary_url'] = '/kegiatan';
+        $data['button_primary_url'] = $request->input('button_primary_url') ?: '/usaha';
+        $data['button_secondary_url'] = $request->input('button_secondary_url') ?: '/kegiatan';
 
         $slider->update($data);
 

@@ -156,7 +156,7 @@
                     </h2>
                     <p class="text-base md:text-lg mt-4 text-zinc-100 opacity-90 leading-relaxed" data-aos="fade-up"
                         data-aos-delay="300">
-                        Tingkatkan jangkauan pasar dan kenalkan produk unggulan Anda ke masyarakat luas. Daftarkan usaha
+                        Tingkatkan jangkauan pasar dan kenalkan produk Anda ke masyarakat luas. Daftarkan usaha
                         Anda ke dalam Portal Ekonomi Desa melalui operator kami. Gratis tanpa dipungut biaya!
                     </p>
                 </div>

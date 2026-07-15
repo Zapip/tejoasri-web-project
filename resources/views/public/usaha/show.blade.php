@@ -213,7 +213,7 @@
 
                 {{-- Product Catalogue --}}
                 <div class="mt-16 pt-16 border-t" style="border-color: var(--color-border);">
-                    <h2 class="text-headline-md mb-8" style="color: var(--color-on-surface);">Produk Unggulan</h2>
+                    <h2 class="text-headline-md mb-8" style="color: var(--color-on-surface);">Daftar Produk</h2>
 
                     @if($usaha->produks->isEmpty())
                         <div class="text-center py-12 rounded-2xl"
@@ -315,8 +315,7 @@
                                                     title="Pesan via WhatsApp"
                                                     class=" flex gap-2 items-center p-2 rounded-full transition-colors duration-200 hover:opacity-80"
                                                     style="color: var(--color-primary-container);">
-                                                    <p class="text-body-md font-semibold">Hubungi</p>
-                                                    <svg class="size-6" xmlns="http://www.w3.org/2000/svg"
+                                                    <svg class="size-4" xmlns="http://www.w3.org/2000/svg"
                                                         xmlns:xlink="http://www.w3.org/1999/xlink"
                                                         viewBox="-2.73 0 1225.016 1225.016">
                                                         <path fill="#E0E0E0"
@@ -336,6 +335,7 @@
                                                         <path fill="#FFF"
                                                             d="M1036.898 176.091C923.562 62.677 772.859.185 612.297.114 281.43.114 12.172 269.286 12.039 600.137 12 705.896 39.633 809.13 92.156 900.13L7 1211.067l318.203-83.438c87.672 47.812 186.383 73.008 286.836 73.047h.255.003c330.812 0 600.109-269.219 600.25-600.055.055-160.343-62.328-311.108-175.649-424.53zm-424.601 923.242h-.195c-89.539-.047-177.344-24.086-253.93-69.531l-18.227-10.805-188.828 49.508 50.414-184.039-11.875-18.867c-49.945-79.414-76.312-171.188-76.273-265.422.109-274.992 223.906-498.711 499.102-498.711 133.266.055 258.516 52 352.719 146.266 94.195 94.266 146.031 219.578 145.992 352.852-.118 274.999-223.923 498.749-498.899 498.749z" />
                                                     </svg>
+                                                    <span class="text-xs font-semibold">Hubungi</span>
                                                 </a>
                                             @endif
                                         </div>
