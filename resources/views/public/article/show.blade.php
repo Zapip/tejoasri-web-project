@@ -25,7 +25,7 @@
                      class="w-full h-full object-cover cursor-zoom-in hover:opacity-95 transition-opacity"
                      @click="fullscreenOpen = true">
             @else
-                <div class="w-full h-full flex items-center justify-center text-zinc-300 bg-zinc-100 dark:bg-zinc-800">
+                <div class="w-full h-full flex items-center justify-center text-zinc-300 bg-zinc-100 ">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3Z" />
                     </svg>
@@ -70,7 +70,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
 
                     {{-- Left: Main Article Content --}}
-                    <div class="lg:col-span-2 bg-white rounded-xl p-8 md:p-10" style="box-shadow: var(--shadow-lg); margin-top: -60px;">
+                    <div class="lg:col-span-2 bg-white  rounded-xl p-8 md:p-10" style="box-shadow: var(--shadow-lg); margin-top: -60px;">
                         
                         {{-- Meta Badges --}}
                         <div class="flex items-center gap-3 mb-5 flex-wrap"
@@ -109,7 +109,7 @@
                         @endif
 
                         {{-- Rich Text Content --}}
-                        <article class="prose prose-zinc dark:prose-invert max-w-none mb-10" style="line-height: 1.8;"
+                        <article class="prose prose-zinc max-w-none mb-10" style="line-height: 1.8;"
                                  data-aos="fade-up" data-aos-delay="400">
                             {!! $article->content !!}
                         </article>
@@ -139,7 +139,7 @@
                         <div class="space-y-8 sticky top-24">
                             
                             {{-- Back to List Card --}}
-                            <div class="bg-white rounded-xl p-6 border" style="box-shadow: var(--shadow-sm); border-color: var(--color-outline-variant);"
+                            <div class="bg-white  rounded-xl p-6 border" style="box-shadow: var(--shadow-sm); border-color: var(--color-outline-variant);"
                                  data-aos="fade-up" data-aos-delay="300" data-aos-offset="50">
                                 <h3 class="text-title-md font-semibold mb-4" style="color: var(--color-on-surface);">Navigasi</h3>
                                 <a href="{{ route('kegiatan.index') }}" class="btn btn-secondary w-full flex items-center justify-center gap-2" style="border-color: var(--color-outline-variant); color: var(--color-on-surface);">
@@ -152,7 +152,7 @@
 
                             {{-- Recent Activities --}}
                             @if($recentArticles->isNotEmpty())
-                                <div class="bg-white rounded-xl p-6 border" style="box-shadow: var(--shadow-sm); border-color: var(--color-outline-variant);"
+                                <div class="bg-white  rounded-xl p-6 border" style="box-shadow: var(--shadow-sm); border-color: var(--color-outline-variant);"
                                      data-aos="fade-up" data-aos-delay="400" data-aos-offset="50">
                                     <h3 class="text-title-md font-semibold mb-4 border-b pb-3" style="color: var(--color-on-surface); border-color: var(--color-border);">Kabar Terbaru Lainnya</h3>
                                     

@@ -525,6 +525,44 @@
     border-color: #3f3f46 !important;
 }
 
+/* Dark mode: make toolbar icons visible */
+.dark .ck-toolbar .ck-icon,
+.dark .ck-toolbar .ck-button__icon {
+    color: #d4d4d8 !important;
+}
+
+.dark .ck-toolbar .ck-button:hover .ck-icon,
+.dark .ck-toolbar .ck-button:hover .ck-button__icon {
+    color: #ffffff !important;
+}
+
+.dark .ck-toolbar .ck-button {
+    color: #d4d4d8 !important;
+}
+
+.dark .ck-toolbar .ck-button:hover {
+    background: #3f3f46 !important;
+}
+
+.dark .ck-toolbar .ck-toolbar__separator {
+    background: #3f3f46 !important;
+}
+
+/* Dark mode: CKEditor dropdown panels */
+.dark .ck-dropdown__panel {
+    background: #27272a !important;
+    border-color: #3f3f46 !important;
+}
+
+.dark .ck-list__item .ck-button {
+    color: #d4d4d8 !important;
+}
+
+.dark .ck-list__item .ck-button:hover {
+    background: #3f3f46 !important;
+    color: #ffffff !important;
+}
+
 .dark .ck-editor__editable {
     border-color: #3f3f46 !important;
 }

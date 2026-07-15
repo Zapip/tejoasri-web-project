@@ -12,7 +12,7 @@
                 <p class="text-body-lg mt-4" style="max-width: 520px; color: var(--color-text-body);"
                     data-aos="fade-up"
                     data-aos-delay="200">
-                    Temukan berbagai potensi usaha lokal dan dukung pertumbuhan ekonomi kreatif masyarakat Desa
+                    Temukan berbagai potensi usaha lokal dan dukung pertumbuhan ekonomi masyarakat Desa
                     Tejoasri.
                 </p>
             </div>

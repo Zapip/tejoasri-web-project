@@ -28,12 +28,13 @@
                     <flux:input name="title" :label="__('Judul Utama Slide')" placeholder="Contoh: Greenhouse Hidroponik..." required :value="old('title', $slider->title)" />
                 </div>
 
-                <div>
-                    <flux:label>{{ __('Deskripsi Slide') }}</flux:label>
-                    <textarea name="description" id="description" rows="3"
-                        placeholder="Masukkan deskripsi singkat yang menggambarkan slide hero ini..."
-                        class="mt-2 px-2 w-full border-zinc-200 dark:border-zinc-700 dark:bg-zinc-900 text-sm focus:border-primary focus:ring-primary" required>{!! old('description', $slider->description) !!}</textarea>
-                </div>
+                <flux:textarea 
+                    name="description" 
+                    :label="__('Deskripsi Slide')" 
+                    rows="3"
+                    placeholder="Masukkan deskripsi singkat yang menggambarkan slide hero ini..." 
+                    required
+                >{{ old('description', $slider->description) }}</flux:textarea>
 
                 <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6">
                     <flux:heading size="lg" class="mb-2">{{ __('Tombol Utama (Mengarahkan ke /usaha)') }}</flux:heading>

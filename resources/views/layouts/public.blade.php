@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+
 <head>
     @include('partials.head')
     <!-- AOS CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
     @stack('head')
 </head>
+
 <body class="min-h-screen bg-background text-body-md" style="color: var(--color-text-body);">
 
     {{-- Navbar --}}
@@ -34,4 +36,5 @@
     </script>
     @stack('scripts')
 </body>
+
 </html>
