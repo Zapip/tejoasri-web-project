@@ -9,6 +9,33 @@
                 {{ __('Tambah Usaha') }}
             </flux:button>
         </div>
+        
+        {{-- Filter & Search Form --}}
+        <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl p-4 mb-6">
+            <form action="{{ route('admin.usaha.index') }}" method="GET" class="flex flex-col md:flex-row gap-4 items-end md:items-center">
+                <div class="flex-1 w-full">
+                    <flux:input name="q" placeholder="{{ __('Cari nama usaha, pengelola, alamat...') }}" 
+                        icon="magnifying-glass" :value="request('q')" />
+                </div>
+                
+                <div class="w-full md:w-48">
+                    <flux:select name="category" placeholder="{{ __('Semua Kategori') }}">
+                        <flux:select.option value="">{{ __('Semua Kategori') }}</flux:select.option>
+                        <flux:select.option value="bumdes" :selected="request('category') === 'bumdes'">BUMDes</flux:select.option>
+                        <flux:select.option value="umkm" :selected="request('category') === 'umkm'">UMKM</flux:select.option>
+                        <flux:select.option value="keramba_individu" :selected="request('category') === 'keramba_individu'">Keramba Perorangan</flux:select.option>
+                        <flux:select.option value="keramba_desa" :selected="request('category') === 'keramba_desa'">Keramba Desa</flux:select.option>
+                    </flux:select>
+                </div>
+
+                <div class="flex gap-2 w-full md:w-auto">
+                    <flux:button type="submit" variant="filled" class="flex-1 md:flex-initial">{{ __('Filter') }}</flux:button>
+                    @if(request()->anyFilled(['q', 'category']))
+                        <flux:button :href="route('admin.usaha.index')" variant="subtle">{{ __('Reset') }}</flux:button>
+                    @endif
+                </div>
+            </form>
+        </div>
 
         <div class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 rounded-xl overflow-hidden">
             <div class="overflow-x-auto">
@@ -28,9 +55,15 @@
                                     {{ $usaha->nama_usaha }}
                                 </td>
                                 <td class="px-6 py-4">
-                                    <span class="badge {{ $usaha->kategori === 'bumdes' ? 'badge-bumdes' : 'badge-umkm' }}">
-                                        {{ strtoupper($usaha->kategori) }}
-                                    </span>
+                                    @if($usaha->kategori === 'bumdes')
+                                        <span class="badge badge-bumdes">BUMDes</span>
+                                    @elseif($usaha->kategori === 'umkm')
+                                        <span class="badge badge-umkm">UMKM</span>
+                                    @elseif($usaha->kategori === 'keramba_individu')
+                                        <span class="badge badge-keramba-individu">Keramba Perorangan</span>
+                                    @elseif($usaha->kategori === 'keramba_desa')
+                                        <span class="badge badge-keramba-desa">Keramba Desa</span>
+                                    @endif
                                 </td>
                                 <td class="px-6 py-4 text-zinc-500 dark:text-zinc-400">
                                     {{ $usaha->pengelola ?? '-' }}

@@ -8,7 +8,7 @@
         </div>
 
         {{-- Stat Cards Grid --}}
-        <div class="grid gap-6 md:grid-cols-4">
+        <div class="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
             
             {{-- Card BUMDes --}}
             <div class="bg-white dark:bg-zinc-900 rounded-xl p-6 border-l-4 border-[#fed65b] border-y border-r border-zinc-200 dark:border-zinc-800" style="box-shadow: 0px 4px 12px rgba(27, 94, 59, 0.02);">
@@ -34,6 +34,18 @@
                 </div>
                 <flux:heading size="xl" class="mt-4 font-bold text-zinc-900 dark:text-zinc-100">{{ $totalUmkm }}</flux:heading>
                 <flux:text class="text-xs mt-1 text-zinc-400">Usaha Mikro Swasta Warga</flux:text>
+            </div>
+
+            {{-- Card Keramba --}}
+            <div class="bg-white dark:bg-zinc-900 rounded-xl p-6 border-l-4 border-blue-400 border-y border-r border-zinc-200 dark:border-zinc-800" style="box-shadow: 0px 4px 12px rgba(27, 94, 59, 0.02);">
+                <div class="flex items-center justify-between">
+                    <flux:text class="text-sm font-semibold text-zinc-500 uppercase tracking-wider">{{ __('Petani Keramba') }}</flux:text>
+                    <span class="p-2 rounded-lg bg-sky-50 dark:bg-sky-950/30 text-sky-600">
+                       <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-fish-icon lucide-fish"><path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6Z"/><path d="M18 12v.5"/><path d="M16 17.93a9.77 9.77 0 0 1 0-11.86"/><path d="M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33"/><path d="M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4"/><path d="m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98"/></svg>
+                    </span>
+                </div>
+                <flux:heading size="xl" class="mt-4 font-bold text-zinc-900 dark:text-zinc-100">{{ $totalKeramba }}</flux:heading>
+                <flux:text class="text-xs mt-1 text-zinc-400">Budidaya Ikan Air Tawar</flux:text>
             </div>
 
             {{-- Card Produk --}}
@@ -66,13 +78,13 @@
         </div>
 
         {{-- Mid Grid: Visual Charts & Recent Activities --}}
-        <div class="grid gap-6 md:grid-cols-3">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             
             {{-- Column 1: Visual Stats (Comparative Bar) --}}
             <div class="md:col-span-1 bg-white dark:bg-zinc-900 rounded-xl p-6 border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between">
                 <div>
                     <flux:heading size="lg" class="font-bold">{{ __('Komposisi Sektor Usaha') }}</flux:heading>
-                    <flux:text class="text-xs mt-1">{{ __('Perbandingan unit usaha BUMDes vs UMKM warga') }}</flux:text>
+                    <flux:text class="text-xs mt-1">{{ __('Perbandingan komposisi seluruh sektor unit usaha di Desa') }}</flux:text>
                     
                     {{-- Stacked Progress Bar --}}
                     <div class="mt-8">
@@ -85,6 +97,8 @@
                             @if($totalUsaha > 0)
                                 <div class="bg-[#fed65b] h-full" style="width: {{ $pctBumdes }}%" title="BUMDes ({{ $pctBumdes }}%)"></div>
                                 <div class="bg-[#1b5e3b] h-full" style="width: {{ $pctUmkm }}%" title="UMKM ({{ $pctUmkm }}%)"></div>
+                                <div class="bg-[#3b82f6] h-full" style="width: {{ $pctKerambaIndividu }}%" title="Keramba Perorangan ({{ $pctKerambaIndividu }}%)"></div>
+                                <div class="bg-[#4f46e5] h-full" style="width: {{ $pctKerambaDesa }}%" title="Keramba Desa ({{ $pctKerambaDesa }}%)"></div>
                             @else
                                 <div class="bg-zinc-200 h-full w-full"></div>
                             @endif
@@ -98,12 +112,26 @@
                                 </div>
                                 <span class="text-sm font-bold text-zinc-900 dark:text-zinc-100">{{ $totalBumdes }} Unit ({{ $pctBumdes }}%)</span>
                             </div>
-                            <div class="flex items-center justify-between pb-1">
+                            <div class="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2">
                                 <div class="flex items-center gap-2">
                                     <span class="w-3 h-3 rounded-full bg-[#1b5e3b] inline-block"></span>
                                     <span class="text-sm font-medium text-zinc-700 dark:text-zinc-300">UMKM (Warga)</span>
                                 </div>
                                 <span class="text-sm font-bold text-zinc-900 dark:text-zinc-100">{{ $totalUmkm }} Unit ({{ $pctUmkm }}%)</span>
+                            </div>
+                            <div class="flex items-center justify-between border-b border-zinc-100 dark:border-zinc-800 pb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-[#3b82f6] inline-block"></span>
+                                    <span class="text-sm font-medium text-zinc-700 dark:text-zinc-300">Keramba Perorangan</span>
+                                </div>
+                                <span class="text-sm font-bold text-zinc-900 dark:text-zinc-100">{{ $totalKerambaIndividu }} Unit ({{ $pctKerambaIndividu }}%)</span>
+                            </div>
+                            <div class="flex items-center justify-between pb-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-[#4f46e5] inline-block"></span>
+                                    <span class="text-sm font-medium text-zinc-700 dark:text-zinc-300">Keramba Desa (BUMDes)</span>
+                                </div>
+                                <span class="text-sm font-bold text-zinc-900 dark:text-zinc-100">{{ $totalKerambaDesa }} Unit ({{ $pctKerambaDesa }}%)</span>
                             </div>
                         </div>
                     </div>
@@ -171,7 +199,7 @@
         </div>
 
         {{-- Bottom Grid: Recent Usaha & Recent Products --}}
-        <div class="grid gap-6 md:grid-cols-2">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             
             {{-- Box Usaha Terbaru --}}
             <div class="bg-white dark:bg-zinc-900 rounded-xl p-6 border border-zinc-200 dark:border-zinc-800">
@@ -198,9 +226,15 @@
                                 <tr class="hover:bg-zinc-50/50 dark:hover:bg-zinc-800/30 transition-colors">
                                     <td class="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-100 truncate max-w-[150px]">{{ $u->nama_usaha }}</td>
                                     <td class="px-4 py-3 text-xs">
-                                        <span class="badge {{ $u->kategori === 'bumdes' ? 'badge-bumdes' : 'badge-umkm' }}">
-                                            {{ strtoupper($u->kategori) }}
-                                        </span>
+                                        @if($u->kategori === 'bumdes')
+                                            <span class="badge badge-bumdes">BUMDes</span>
+                                        @elseif($u->kategori === 'umkm')
+                                            <span class="badge badge-umkm">UMKM</span>
+                                        @elseif($u->kategori === 'keramba_individu')
+                                            <span class="badge badge-keramba-individu">Keramba Perorangan</span>
+                                        @elseif($u->kategori === 'keramba_desa')
+                                            <span class="badge badge-keramba-desa">Keramba Desa</span>
+                                        @endif
                                     </td>
                                     <td class="px-4 py-3 text-zinc-500 dark:text-zinc-400 truncate max-w-[100px]">{{ $u->pengelola ?: '-' }}</td>
                                     <td class="px-4 py-3 text-right">

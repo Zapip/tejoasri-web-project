@@ -13,9 +13,25 @@ use Illuminate\Support\Str;
 
 class UsahaController extends Controller
 {
-    public function index()
+    public function index(\Illuminate\Http\Request $request)
     {
-        $usahas = Usaha::latest('id')->paginate(10);
+        $query = Usaha::query();
+
+        if ($request->filled('q')) {
+            $search = $request->input('q');
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_usaha', 'like', '%'.$search.'%')
+                    ->orWhere('pengelola', 'like', '%'.$search.'%')
+                    ->orWhere('alamat', 'like', '%'.$search.'%')
+                    ->orWhere('deskripsi', 'like', '%'.$search.'%');
+            });
+        }
+
+        if ($request->filled('category')) {
+            $query->where('kategori', $request->input('category'));
+        }
+
+        $usahas = $query->latest('id')->paginate(10)->withQueryString();
 
         return view('admin.usaha.index', compact('usahas'));
     }

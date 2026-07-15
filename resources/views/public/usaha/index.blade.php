@@ -4,22 +4,18 @@
             {{-- Page Header --}}
             <div class="mb-10">
                 <h1 class="text-display-lg-mobile md:text-display-lg"
-                    style="color: var(--color-on-surface); font-style: italic;"
-                    data-aos="fade-up"
-                    data-aos-delay="100">
-                    Direktori Usaha Desa Tejoasri
+                    style="color: var(--color-on-surface); font-style: italic;" data-aos="fade-up" data-aos-delay="100">
+                    Direktori Usaha dan Produk Desa Tejoasri
                 </h1>
-                <p class="text-body-lg mt-4" style="max-width: 520px; color: var(--color-text-body);"
-                    data-aos="fade-up"
+                <p class="text-body-lg mt-4" style="max-width: 520px; color: var(--color-text-body);" data-aos="fade-up"
                     data-aos-delay="200">
-                    Temukan berbagai potensi usaha lokal dan dukung pertumbuhan ekonomi masyarakat Desa
+                    Temukan berbagai potensi usaha dan produk lokal serta dukung pertumbuhan ekonomi masyarakat Desa
                     Tejoasri.
                 </p>
             </div>
 
             {{-- Filter Tabs & Search --}}
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10"
-                data-aos="fade-up"
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10" data-aos="fade-up"
                 data-aos-delay="300">
                 <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-2 md:pb-0">
                     <a href="{{ route('usaha.index') }}"
@@ -76,11 +72,8 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     @foreach($usahas as $index => $usaha)
-                        <a href="{{ route('usaha.show', $usaha->slug) }}" 
-                           class="card no-underline group block"
-                           data-aos="fade-up"
-                           data-aos-delay="{{ 100 * (($index % 3) + 1) }}"
-                           data-aos-offset="50">
+                        <a href="{{ route('usaha.show', $usaha->slug) }}" class="card no-underline group block"
+                            data-aos="fade-up" data-aos-delay="{{ 100 * (($index % 3) + 1) }}" data-aos-offset="50">
                             {{-- Card Image --}}
                             <div class="w-full aspect-16/10 overflow-hidden relative"
                                 style="background-color: var(--color-surface-container-high);">
@@ -106,9 +99,11 @@
                                     @elseif($usaha->kategori === 'umkm')
                                         <span class="badge badge-umkm" style="box-shadow: var(--shadow-sm);">UMKM</span>
                                     @elseif($usaha->kategori === 'keramba_individu')
-                                        <span class="badge badge-keramba-individu" style="box-shadow: var(--shadow-sm);">Keramba Perorangan</span>
+                                        <span class="badge badge-keramba-individu" style="box-shadow: var(--shadow-sm);">Keramba
+                                            Perorangan</span>
                                     @elseif($usaha->kategori === 'keramba_desa')
-                                        <span class="badge badge-keramba-desa" style="box-shadow: var(--shadow-sm);">Keramba Desa</span>
+                                        <span class="badge badge-keramba-desa" style="box-shadow: var(--shadow-sm);">Keramba
+                                            Desa</span>
                                     @endif
                                 </div>
                             </div>
@@ -155,22 +150,23 @@
                         Gabung Direktori
                     </span>
                     <h2 class="text-3xl md:text-4xl mt-4 font-bold leading-tight"
-                        style="font-family: 'Plus Jakarta Sans', sans-serif;"
-                        data-aos="fade-up" data-aos-delay="200">
-                        Miliki Usaha di Desa {{ $site_setting->nama_desa }}?<br class="hidden sm:inline"> Daftarkan Sekarang!
+                        style="font-family: 'Plus Jakarta Sans', sans-serif;" data-aos="fade-up" data-aos-delay="200">
+                        Miliki Usaha di Desa {{ $site_setting->nama_desa }}?<br class="hidden sm:inline"> Daftarkan
+                        Sekarang!
                     </h2>
-                    <p class="text-base md:text-lg mt-4 text-zinc-100 opacity-90 leading-relaxed"
-                        data-aos="fade-up" data-aos-delay="300">
+                    <p class="text-base md:text-lg mt-4 text-zinc-100 opacity-90 leading-relaxed" data-aos="fade-up"
+                        data-aos-delay="300">
                         Tingkatkan jangkauan pasar dan kenalkan produk unggulan Anda ke masyarakat luas. Daftarkan usaha
                         Anda ke dalam Portal Ekonomi Desa melalui operator kami. Gratis tanpa dipungut biaya!
                     </p>
                 </div>
                 <div class="shrink-0 w-full md:w-auto" data-aos="fade-up" data-aos-delay="400">
-                    <a href="https://wa.me/{{ $site_setting->operator_whatsapp }}?text={{ rawurlencode('Halo Operator Desa '.$site_setting->nama_desa.', saya ingin mendaftarkan usaha saya ke website Portal Ekonomi.') }}"
+                    <a href="https://wa.me/{{ $site_setting->operator_whatsapp }}?text={{ rawurlencode('Halo Operator Desa ' . $site_setting->nama_desa . ', saya ingin mendaftarkan usaha saya ke website Portal Ekonomi.') }}"
                         target="_blank"
                         class="btn btn-whatsapp btn-lg flex items-center justify-center gap-3 hover:scale-105 active:scale-95 transition-all shadow-md w-full md:w-auto">
-                        <svg class="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="800px"
-                            height="800px" viewBox="-2.73 0 1225.016 1225.016">
+                        <svg class="h-6 w-6 fill-current" xmlns="http://www.w3.org/2000/svg"
+                            xmlns:xlink="http://www.w3.org/1999/xlink" width="800px" height="800px"
+                            viewBox="-2.73 0 1225.016 1225.016">
                             <path fill="#E0E0E0"
                                 d="M1041.858 178.02C927.206 63.289 774.753.07 612.325 0 277.617 0 5.232 272.298 5.098 606.991c-.039 106.986 27.915 211.42 81.048 303.476L0 1225.016l321.898-84.406c88.689 48.368 188.547 73.855 290.166 73.896h.258.003c334.654 0 607.08-272.346 607.222-607.023.056-162.208-63.052-314.724-177.689-429.463zm-429.533 933.963h-.197c-90.578-.048-179.402-24.366-256.878-70.339l-18.438-10.93-191.021 50.083 51-186.176-12.013-19.087c-50.525-80.336-77.198-173.175-77.16-268.504.111-278.186 226.507-504.503 504.898-504.503 134.812.056 261.519 52.604 356.814 147.965 95.289 95.36 147.728 222.128 147.688 356.948-.118 278.195-226.522 504.543-504.693 504.543z" />
                             <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="609.77" y1="1190.114" x2="609.77"
