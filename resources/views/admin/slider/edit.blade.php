@@ -68,7 +68,7 @@
                     @endif
 
                     <flux:label>{{ __('Ganti Gambar Latar Belakang (Opsional)') }}</flux:label>
-                    <flux:text size="sm" class="mb-2">{{ __('Biarkan kosong jika tidak ingin mengubah gambar. Rekomendasi rasio 16:9. Batas upload PHP server: Maksimal 2MB.') }}</flux:text>
+                    <flux:text size="sm" class="mb-2">{{ __('Biarkan kosong jika tidak ingin mengubah gambar. Rekomendasi rasio 16:9. Format: JPG, PNG, WEBP. Maks: 7MB.') }}</flux:text>
                     <input type="file" name="image" accept="image/*" class="mt-2 block w-full text-sm text-zinc-500
                         file:mr-4 file:py-2 file:px-4
                         file:rounded-md file:border-0

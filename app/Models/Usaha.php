@@ -17,6 +17,7 @@ class Usaha extends Model
         'kategori',
         'deskripsi',
         'alamat',
+        'dusun',
         'kontak_wa',
         'pengelola',
         'map_url',

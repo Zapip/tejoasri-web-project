@@ -24,15 +24,23 @@
                 <div class="flex items-center gap-2 overflow-x-auto hide-scrollbar pb-2 md:pb-0">
                     <a href="{{ route('usaha.index') }}"
                         class="filter-chip {{ $activeFilter === 'semua' ? 'filter-chip-active' : '' }} whitespace-nowrap">
-                        Semua
+                        Semua ({{ $counts['semua'] }})
                     </a>
                     <a href="{{ route('usaha.index', ['kategori' => 'bumdes', 'q' => request('q')]) }}"
                         class="filter-chip {{ $activeFilter === 'bumdes' ? 'filter-chip-active' : '' }} whitespace-nowrap">
-                        BUMDes
+                        BUMDes ({{ $counts['bumdes'] }})
                     </a>
                     <a href="{{ route('usaha.index', ['kategori' => 'umkm', 'q' => request('q')]) }}"
                         class="filter-chip {{ $activeFilter === 'umkm' ? 'filter-chip-active' : '' }} whitespace-nowrap">
-                        UMKM
+                        UMKM ({{ $counts['umkm'] }})
+                    </a>
+                    <a href="{{ route('usaha.index', ['kategori' => 'keramba_individu', 'q' => request('q')]) }}"
+                        class="filter-chip {{ $activeFilter === 'keramba_individu' ? 'filter-chip-active' : '' }} whitespace-nowrap">
+                        Keramba Perorangan ({{ $counts['keramba_individu'] }})
+                    </a>
+                    <a href="{{ route('usaha.index', ['kategori' => 'keramba_desa', 'q' => request('q')]) }}"
+                        class="filter-chip {{ $activeFilter === 'keramba_desa' ? 'filter-chip-active' : '' }} whitespace-nowrap">
+                        Keramba Desa ({{ $counts['keramba_desa'] }})
                     </a>
                 </div>
 
@@ -93,10 +101,15 @@
 
                                 {{-- Category Badge --}}
                                 <div class="absolute top-3 right-3">
-                                    <span class="badge {{ $usaha->kategori === 'bumdes' ? 'badge-bumdes' : 'badge-umkm' }}"
-                                        style="box-shadow: var(--shadow-sm);">
-                                        {{ $usaha->kategori === 'bumdes' ? 'BUMDes' : 'UMKM' }}
-                                    </span>
+                                    @if($usaha->kategori === 'bumdes')
+                                        <span class="badge badge-bumdes" style="box-shadow: var(--shadow-sm);">BUMDes</span>
+                                    @elseif($usaha->kategori === 'umkm')
+                                        <span class="badge badge-umkm" style="box-shadow: var(--shadow-sm);">UMKM</span>
+                                    @elseif($usaha->kategori === 'keramba_individu')
+                                        <span class="badge badge-keramba-individu" style="box-shadow: var(--shadow-sm);">Keramba Perorangan</span>
+                                    @elseif($usaha->kategori === 'keramba_desa')
+                                        <span class="badge badge-keramba-desa" style="box-shadow: var(--shadow-sm);">Keramba Desa</span>
+                                    @endif
                                 </div>
                             </div>
 

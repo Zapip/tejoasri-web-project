@@ -14,8 +14,8 @@ class DashboardController extends Controller
 {
     public function index(): View
     {
-        $totalBumdes = Usaha::query()->where('kategori', 'bumdes')->count('*');
-        $totalUmkm = Usaha::query()->where('kategori', 'umkm')->count('*');
+        $totalBumdes = Usaha::query()->whereIn('kategori', ['bumdes', 'keramba_desa'])->count('*');
+        $totalUmkm = Usaha::query()->whereIn('kategori', ['umkm', 'keramba_individu'])->count('*');
         $totalProduk = Produk::query()->count('*');
         $totalArtikel = Article::query()->count('*');
 

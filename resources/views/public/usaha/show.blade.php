@@ -54,11 +54,15 @@
                     <div class="lg:col-span-2 bg-white rounded-xl p-8 md:p-10"
                         style="box-shadow: var(--shadow-lg); margin-top: -60px;">
                         {{-- Category Badge --}}
-                        <span
-                            class="badge {{ $usaha->kategori === 'bumdes' ? 'badge-bumdes' : 'badge-umkm' }} mb-4 inline-block"
-                            data-aos="fade-up" data-aos-delay="100">
-                            {{ $usaha->kategori === 'bumdes' ? 'BUMDes' : 'UMKM' }}
-                        </span>
+                        @if($usaha->kategori === 'bumdes')
+                            <span class="badge badge-bumdes mb-4 inline-block" data-aos="fade-up" data-aos-delay="100">BUMDes</span>
+                        @elseif($usaha->kategori === 'umkm')
+                            <span class="badge badge-umkm mb-4 inline-block" data-aos="fade-up" data-aos-delay="100">UMKM</span>
+                        @elseif($usaha->kategori === 'keramba_individu')
+                            <span class="badge badge-keramba-individu mb-4 inline-block" data-aos="fade-up" data-aos-delay="100">Keramba Perorangan</span>
+                        @elseif($usaha->kategori === 'keramba_desa')
+                            <span class="badge badge-keramba-desa mb-4 inline-block" data-aos="fade-up" data-aos-delay="100">Keramba Desa</span>
+                        @endif
 
                         {{-- Title --}}
                         <h1 class="text-display-lg-mobile md:text-display-lg mb-3"

@@ -15,9 +15,17 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $totalBumdes = Usaha::query()->where('kategori', 'bumdes')->count('*');
+        $totalBumdes = Usaha::query()->whereIn('kategori', ['bumdes', 'keramba_desa'])->count('*');
         $totalUmkm = Usaha::query()->where('kategori', 'umkm')->count('*');
         $totalProduk = Produk::query()->count('*');
+        $totalKeramba = Usaha::query()->whereIn('kategori', ['keramba_individu', 'keramba_desa'])->count('*');
+
+        $dusunStats = [
+            'pilang' => Usaha::query()->where('dusun', 'pilang')->count('*'),
+            'tejo' => Usaha::query()->where('dusun', 'tejo')->count('*'),
+            'rengin' => Usaha::query()->where('dusun', 'rengin')->count('*'),
+            'bungkawak' => Usaha::query()->where('dusun', 'bungkawak')->count('*'),
+        ];
 
         // Fetch 3 latest businesses as featured/highlighted businesses
         $featuredUsahas = Usaha::query()->with('primaryImage')->latest()->take(3)->get();
@@ -35,6 +43,8 @@ class HomeController extends Controller
             'totalBumdes',
             'totalUmkm',
             'totalProduk',
+            'totalKeramba',
+            'dusunStats',
             'featuredUsahas',
             'latestArticles',
             'sliders',

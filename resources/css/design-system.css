@@ -200,6 +200,16 @@
     color: var(--color-success);
 }
 
+.badge-keramba-individu {
+    background-color: rgba(59, 130, 246, 0.15);
+    color: #2563eb;
+}
+
+.badge-keramba-desa {
+    background-color: rgba(79, 70, 229, 0.15);
+    color: #4f46e5;
+}
+
 .badge-berita {
     background-color: rgba(0, 69, 39, 0.08);
     color: var(--color-primary);

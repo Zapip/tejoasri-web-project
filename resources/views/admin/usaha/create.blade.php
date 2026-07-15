@@ -15,13 +15,21 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <flux:input name="nama_usaha" :label="__('Nama Usaha')" placeholder="Contoh: Kripik Tempe Makmur"
-                        required :value="old('nama_usaha')" />
+                        required :value="old('nama_usaha')" class="md:col-span-2" />
 
                     <flux:select name="kategori" :label="__('Kategori')" required>
-                        <flux:select.option value="umkm" :selected="old('kategori') === 'umkm'">UMKM (Warga)
-                        </flux:select.option>
-                        <flux:select.option value="bumdes" :selected="old('kategori') === 'bumdes'">BUMDes (Desa)
-                        </flux:select.option>
+                        <flux:select.option value="umkm" :selected="old('kategori') === 'umkm'">UMKM (Warga)</flux:select.option>
+                        <flux:select.option value="bumdes" :selected="old('kategori') === 'bumdes'">BUMDes (Desa)</flux:select.option>
+                        <flux:select.option value="keramba_individu" :selected="old('kategori') === 'keramba_individu'">Petani Keramba (Perorangan)</flux:select.option>
+                        <flux:select.option value="keramba_desa" :selected="old('kategori') === 'keramba_desa'">Petani Keramba Desa (Bumdes)</flux:select.option>
+                    </flux:select>
+
+                    <flux:select name="dusun" :label="__('Dusun (Opsional)')">
+                        <flux:select.option value="">-- Pilih Dusun --</flux:select.option>
+                        <flux:select.option value="pilang" :selected="old('dusun') === 'pilang'">Pilang</flux:select.option>
+                        <flux:select.option value="tejo" :selected="old('dusun') === 'tejo'">Tejo</flux:select.option>
+                        <flux:select.option value="rengin" :selected="old('dusun') === 'rengin'">Rengin</flux:select.option>
+                        <flux:select.option value="bungkawak" :selected="old('dusun') === 'bungkawak'">Bungkawak</flux:select.option>
                     </flux:select>
                 </div>
 

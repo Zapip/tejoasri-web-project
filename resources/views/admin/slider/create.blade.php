@@ -60,7 +60,7 @@
 
                 <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6">
                     <flux:label>{{ __('Gambar Latar Belakang Slide') }}</flux:label>
-                    <flux:text size="sm" class="mb-2">{{ __('Rekomendasi ukuran rasio 16:9 atau resolusi minimal 1920x1080. Batas upload PHP server: Maksimal 2MB.') }}</flux:text>
+                    <flux:text size="sm" class="mb-2">{{ __('Rekomendasi ukuran rasio 16:9 atau resolusi minimal 1920x1080. Format: JPG, PNG, WEBP. Maks: 7MB.') }}</flux:text>
                     <input type="file" name="image" accept="image/*" class="mt-2 block w-full text-sm text-zinc-500
                         file:mr-4 file:py-2 file:px-4
                         file:rounded-md file:border-0

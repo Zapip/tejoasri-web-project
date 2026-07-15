@@ -19,7 +19,7 @@ class UsahaController extends Controller
 
         $query = Usaha::with('primaryImage')->latest();
 
-        if ($kategori && in_array($kategori, ['bumdes', 'umkm'])) {
+        if ($kategori && in_array($kategori, ['bumdes', 'umkm', 'keramba_individu', 'keramba_desa'])) {
             $query->where('kategori', $kategori);
         }
 
@@ -33,11 +33,38 @@ class UsahaController extends Controller
         $usahas = $query->paginate(12)->withQueryString();
         $activeFilter = $kategori ?? 'semua';
 
+        // Calculate counts for each category
+        $countAll = Usaha::query();
+        $countBumdes = Usaha::query()->where('kategori', 'bumdes');
+        $countUmkm = Usaha::query()->where('kategori', 'umkm');
+        $countKerambaIndividu = Usaha::query()->where('kategori', 'keramba_individu');
+        $countKerambaDesa = Usaha::query()->where('kategori', 'keramba_desa');
+
+        if ($search) {
+            $searchFilter = function ($q) use ($search) {
+                $q->where('nama_usaha', 'like', '%'.$search.'%')
+                    ->orWhere('deskripsi', 'like', '%'.$search.'%');
+            };
+            $countAll->where($searchFilter);
+            $countBumdes->where($searchFilter);
+            $countUmkm->where($searchFilter);
+            $countKerambaIndividu->where($searchFilter);
+            $countKerambaDesa->where($searchFilter);
+        }
+
+        $counts = [
+            'semua' => $countAll->count(),
+            'bumdes' => $countBumdes->count(),
+            'umkm' => $countUmkm->count(),
+            'keramba_individu' => $countKerambaIndividu->count(),
+            'keramba_desa' => $countKerambaDesa->count(),
+        ];
+
         // SEO
         $title = 'Direktori Usaha Desa';
         $meta_description = 'Jelajahi unit usaha BUMDes dan UMKM di Desa Tejoasri. Temukan produk lokal berkualitas dari pelaku usaha desa.';
 
-        return view('public.usaha.index', compact('usahas', 'activeFilter', 'search', 'title', 'meta_description'));
+        return view('public.usaha.index', compact('usahas', 'activeFilter', 'search', 'title', 'meta_description', 'counts'));
     }
 
     public function show($slug)

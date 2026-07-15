@@ -18,9 +18,10 @@ class UpdateUsahaRequest extends FormRequest
     {
         return [
             'nama_usaha' => ['required', 'string', 'max:255'],
-            'kategori' => ['required', 'in:bumdes,umkm'],
+            'kategori' => ['required', 'string', 'in:bumdes,umkm,keramba_individu,keramba_desa'],
             'deskripsi' => ['nullable', 'string'],
             'alamat' => ['nullable', 'string', 'max:255'],
+            'dusun' => ['nullable', 'string', 'in:pilang,tejo,rengin,bungkawak'],
             'kontak_wa' => ['required', 'string', 'max:30'],
             'pengelola' => ['required', 'string', 'max:255'],
             'map_url' => ['nullable', 'string', 'url', 'max:2000'],

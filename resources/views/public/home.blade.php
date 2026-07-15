@@ -92,7 +92,7 @@
     {{-- Statistik Ekonomi --}}
     <section class="section-spacing bg-surface-container-low" id="statistik-section">
         <div class="container-page">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                 {{-- Stat 1 --}}
                 <div class="bg-white p-8 rounded-2xl flex flex-col justify-between border border-zinc-200/60 shadow-md transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="100">
                     <div>
@@ -108,7 +108,20 @@
                     </p>
                 </div>
 
-                {{-- Stat 2 --}}
+                <div class="bg-white p-8 rounded-2xl flex flex-col justify-between border border-zinc-200/60 shadow-md transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-700 bg-blue-50 px-3 py-1 rounded-full">
+                            Budidaya Air Tawar
+                        </span>
+                        <h3 class="text-4xl md:text-5xl mt-6 font-bold text-zinc-900 tracking-tight" id="stat-keramba" data-target="{{ $totalKeramba }}">
+                            0
+                        </h3>
+                    </div>
+                    <p class="text-body-md mt-4 text-zinc-500 font-medium leading-relaxed">
+                        Kelompok petani keramba ikan air tawar (nila, gurame, patin) baik perorangan maupun yang dikelola oleh BUMDes Tejoasri.
+                    </p>
+                </div>
+
                 <div class="bg-white p-8 rounded-2xl flex flex-col justify-between border border-zinc-200/60 shadow-md transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="200">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-[#1b5e3b] bg-emerald-50 px-3 py-1 rounded-full">
@@ -134,7 +147,36 @@
                         </h3>
                     </div>
                     <p class="text-body-md mt-4 text-zinc-500 font-medium leading-relaxed">
-                        Total produk unggulan desa mulai dari hasil pertanian hingga kerajinan anyaman bambu bernilai jual tinggi.
+                        Total produk unggulan desa mulai dari hasil pertanian, hasil keramba, dan masih banyak lagi.
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 lg:col-span-2 rounded-2xl flex flex-col justify-between border border-zinc-200/60 shadow-md transition-all hover:shadow-lg" data-aos="fade-up" data-aos-delay="500">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-purple-700 bg-purple-50 px-3 py-1 rounded-full">
+                            Distribusi Wilayah
+                        </span>
+                        <div class="mt-6 space-y-2">
+                            <div class="flex justify-between items-center border-b border-zinc-100 pb-1.5">
+                                <span class="text-zinc-600 font-medium">Dusun Pilang</span>
+                                <span class="text-zinc-900 font-bold">{{ $dusunStats['pilang'] }} Usaha</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-zinc-100 pb-1.5">
+                                <span class="text-zinc-600 font-medium">Dusun Tejo</span>
+                                <span class="text-zinc-900 font-bold">{{ $dusunStats['tejo'] }} Usaha</span>
+                            </div>
+                            <div class="flex justify-between items-center border-b border-zinc-100 pb-1.5">
+                                <span class="text-zinc-600 font-medium">Dusun Rengin</span>
+                                <span class="text-zinc-900 font-bold">{{ $dusunStats['rengin'] }} Usaha</span>
+                            </div>
+                            <div class="flex justify-between items-center pb-1">
+                                <span class="text-zinc-600 font-medium">Dusun Bungkawak</span>
+                                <span class="text-zinc-900 font-bold">{{ $dusunStats['bungkawak'] }} Usaha</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-body-sm mt-4 text-zinc-400 font-normal leading-relaxed">
+                        Penyebaran lokasi unit usaha aktif di seluruh wilayah dusun Desa Tejoasri.
                     </p>
                 </div>
             </div>
@@ -312,10 +354,12 @@
                                 const bumdesEl = document.getElementById('stat-bumdes');
                                 const umkmEl = document.getElementById('stat-umkm');
                                 const produkEl = document.getElementById('stat-produk');
+                                const kerambaEl = document.getElementById('stat-keramba');
 
                                 if (bumdesEl) animateCounter('stat-bumdes', parseInt(bumdesEl.getAttribute('data-target') || '0', 10));
                                 if (umkmEl) animateCounter('stat-umkm', parseInt(umkmEl.getAttribute('data-target') || '0', 10));
                                 if (produkEl) animateCounter('stat-produk', parseInt(produkEl.getAttribute('data-target') || '0', 10));
+                                if (kerambaEl) animateCounter('stat-keramba', parseInt(kerambaEl.getAttribute('data-target') || '0', 10));
 
                                 observer.unobserve(entry.target);
                             }
