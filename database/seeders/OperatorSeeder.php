@@ -16,7 +16,7 @@ class OperatorSeeder extends Seeder
     public function run(): void
     {
         User::firstOrCreate(
-            ['email' => 'admin@tejoasri.desa.id'],
+            ['email' => 'admin@sentratejoasri.com'],
             [
                 'name' => 'Operator Desa',
                 'password' => Hash::make('tejoasri2026'),

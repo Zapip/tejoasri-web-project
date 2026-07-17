@@ -30,6 +30,14 @@ class HomeController extends Controller
         // Fetch 3 latest businesses as featured/highlighted businesses
         $featuredUsahas = Usaha::query()->with('primaryImage')->latest()->take(3)->get();
 
+        // Fetch 3 latest available products
+        $featuredProducts = Produk::query()
+            ->where('is_available', true)
+            ->with(['primaryImage', 'usaha'])
+            ->latest()
+            ->take(3)
+            ->get();
+
         // Fetch 3 latest published articles
         $latestArticles = Article::query()->where('status', 'published')->with('primaryImage')->latest()->take(3)->get();
 
@@ -46,6 +54,7 @@ class HomeController extends Controller
             'totalKeramba',
             'dusunStats',
             'featuredUsahas',
+            'featuredProducts',
             'latestArticles',
             'sliders',
             'title'

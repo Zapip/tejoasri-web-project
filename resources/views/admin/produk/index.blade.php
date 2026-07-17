@@ -1,6 +1,6 @@
 <x-layouts::app :title="__('Daftar Produk')">
-    <div class="p-6">
-        <div class="flex items-center gap-4 mb-6">
+    <div class="p-2">
+        <div class="flex items-center flex-wrap gap-4 mb-6">
             <flux:button variant="subtle" icon="arrow-left" :href="route('admin.usaha.index')" />
             <div>
                 <flux:heading size="xl">{{ __('Produk - ' . $usaha->nama_usaha) }}</flux:heading>

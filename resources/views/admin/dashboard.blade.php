@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Dashboard Operator')">
-    <div class="flex h-full w-full flex-1 flex-col gap-6 p-6">
+    <div class="flex h-full w-full flex-1 flex-col gap-6 p-2">
         
         {{-- Header --}}
         <div>

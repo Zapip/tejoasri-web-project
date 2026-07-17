@@ -35,22 +35,31 @@
                     required
                 >{{ old('description') }}</flux:textarea>
 
-                <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div>
-                        <flux:heading size="lg" class="mb-2">{{ __('Tombol Utama') }}</flux:heading>
-                        <flux:text class="mb-4" size="sm">{{ __('Label dan link tujuan redirect untuk tombol utama.') }}</flux:text>
+                        <flux:heading size="lg" class="mb-2">{{ __('Tombol Utama (Kiri)') }}</flux:heading>
+                        <flux:text class="mb-4" size="sm">{{ __('Label tombol untuk mengarah ke katalog usaha (/usaha).') }}</flux:text>
                         <div class="space-y-4">
                             <flux:input name="button_primary_label" :label="__('Nama Tombol Utama')" placeholder="Contoh: Jelajahi Direktori Usaha" :value="old('button_primary_label')" />
-                            <flux:input name="button_primary_url" :label="__('Link Redirect Tombol Utama')" placeholder="Contoh: /usaha atau /produk" :value="old('button_primary_url', '/usaha')" />
+                            <flux:input name="button_primary_url" :label="__('Link Tombol Utama (Terkunci)')" placeholder="Contoh: /usaha" :value="old('button_primary_url', '/usaha')"disabled />
                         </div>
                     </div>
 
                     <div>
-                        <flux:heading size="lg" class="mb-2">{{ __('Tombol Kedua') }}</flux:heading>
-                        <flux:text class="mb-4" size="sm">{{ __('Label dan link tujuan redirect untuk tombol kedua.') }}</flux:text>
+                        <flux:heading size="lg" class="mb-2">{{ __('Tombol Kedua (Tengah)') }}</flux:heading>
+                        <flux:text class="mb-4" size="sm">{{ __('Label tombol untuk mengarah ke katalog produk (/produk).') }}</flux:text>
                         <div class="space-y-4">
-                            <flux:input name="button_secondary_label" :label="__('Nama Tombol Kedua')" placeholder="Contoh: Berita Kegiatan" :value="old('button_secondary_label')" />
-                            <flux:input name="button_secondary_url" :label="__('Link Redirect Tombol Kedua')" placeholder="Contoh: /kegiatan" :value="old('button_secondary_url', '/kegiatan')" />
+                            <flux:input name="button_product_label" :label="__('Nama Tombol Kedua')" placeholder="Contoh: Lihat Produk Unggulan" :value="old('button_product_label')" />
+                            <flux:input :label="__('Link Tombol Kedua (Terkunci)')" value="/produk" disabled class="opacity-70" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <flux:heading size="lg" class="mb-2">{{ __('Tombol Ketiga (Kanan)') }}</flux:heading>
+                        <flux:text class="mb-4" size="sm">{{ __('Label tombol untuk mengarah ke kegiatan (/kegiatan).') }}</flux:text>
+                        <div class="space-y-4">
+                            <flux:input name="button_secondary_label" :label="__('Nama Tombol Ketiga')" placeholder="Contoh: Berita Kegiatan" :value="old('button_secondary_label')" />
+                            <flux:input name="button_secondary_url" :label="__('Link Tombol Ketiga (Terkunci)')" placeholder="Contoh: /kegiatan" :value="old('button_secondary_url', '/kegiatan')" disabled />
                         </div>
                     </div>
                 </div>

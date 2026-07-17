@@ -27,6 +27,7 @@ class StoreSliderRequest extends FormRequest
             'description' => ['nullable', 'string'],
             'button_primary_label' => ['nullable', 'string', 'max:255'],
             'button_primary_url' => ['nullable', 'string', 'max:255'],
+            'button_product_label' => ['nullable', 'string', 'max:255'],
             'button_secondary_label' => ['nullable', 'string', 'max:255'],
             'button_secondary_url' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['required', 'integer', 'min:0'],

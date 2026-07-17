@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Kegiatan Ekonomi')">
-    <div class="p-6">
+    <div class="p-2">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
                 <flux:heading size="xl">{{ __('Kegiatan Ekonomi & Berita') }}</flux:heading>

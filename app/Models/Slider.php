@@ -18,6 +18,7 @@ class Slider extends Model
         'description',
         'button_primary_label',
         'button_primary_url',
+        'button_product_label',
         'button_secondary_label',
         'button_secondary_url',
         'sort_order',

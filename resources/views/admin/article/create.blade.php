@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Tambah Artikel')">
-    <div class="p-6 max-w-4xl mx-auto">
+    <div class="p-2 max-w-4xl mx-auto">
         <div class="flex items-center gap-4 mb-6">
             <flux:button variant="subtle" icon="arrow-left" :href="route('admin.kegiatan.index')" />
             <div>

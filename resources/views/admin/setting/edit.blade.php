@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Pengaturan')">
-    <div class="p-6 max-w-4xl mx-auto">
+    <div class="p-2 max-w-4xl mx-auto">
         <div class="mb-6">
             <flux:heading size="xl">{{ __('Pengaturan Website') }}</flux:heading>
             <flux:text class="mt-1">{{ __('Kelola pengaturan global untuk Portal Ekonomi Desa Tejoasri') }}</flux:text>

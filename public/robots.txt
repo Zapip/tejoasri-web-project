@@ -3,4 +3,4 @@ Disallow: /admin/
 Disallow: /portal-desa/
 Allow: /
 
-Sitemap: https://tejoasri.desa.id/sitemap.xml
+Sitemap: https://sentratejoasri.com/sitemap.xml

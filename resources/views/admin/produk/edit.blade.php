@@ -1,6 +1,6 @@
 <x-layouts::app :title="__('Edit Produk')">
-    <div class="p-6 max-w-4xl mx-auto">
-        <div class="flex items-center gap-4 mb-6">
+    <div class="p-2 max-w-4xl mx-auto">
+        <div class="flex flex-wrap items-center gap-4 mb-6">
             <flux:button variant="subtle" icon="arrow-left" :href="route('admin.usaha.produk.index', $usaha)" />
             <div>
                 <flux:heading size="xl">{{ __('Edit Produk') }}</flux:heading>

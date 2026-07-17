@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Edit Slide Hero')">
-    <div class="p-6 max-w-4xl mx-auto">
+    <div class="p-2 max-w-4xl mx-auto">
         <div class="flex items-center gap-4 mb-6">
             <flux:button variant="subtle" icon="arrow-left" :href="route('admin.slider.index')" />
             <div>
@@ -36,9 +36,9 @@
                     required
                 >{{ old('description', $slider->description) }}</flux:textarea>
 
-                <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div>
-                        <flux:heading size="lg" class="mb-2">{{ __('Tombol Utama') }}</flux:heading>
+                        <flux:heading size="lg" class="mb-2">{{ __('Tombol Utama (Kiri)') }}</flux:heading>
                         <flux:text class="mb-4" size="sm">{{ __('Label dan link tujuan redirect untuk tombol utama.') }}</flux:text>
                         <div class="space-y-4">
                             <flux:input name="button_primary_label" :label="__('Nama Tombol Utama')" placeholder="Contoh: Jelajahi Direktori Usaha" :value="old('button_primary_label', $slider->button_primary_label)" />
@@ -47,7 +47,16 @@
                     </div>
 
                     <div>
-                        <flux:heading size="lg" class="mb-2">{{ __('Tombol Kedua') }}</flux:heading>
+                        <flux:heading size="lg" class="mb-2">{{ __('Tombol Produk (Tengah)') }}</flux:heading>
+                        <flux:text class="mb-4" size="sm">{{ __('Label tombol untuk mengarah ke katalog produk (/produk).') }}</flux:text>
+                        <div class="space-y-4">
+                            <flux:input name="button_product_label" :label="__('Nama Tombol Produk')" placeholder="Contoh: Lihat Produk Unggulan" :value="old('button_product_label', $slider->button_product_label)" />
+                            <flux:input :label="__('Link Redirect (Terkunci)')" value="/produk" disabled class="opacity-70" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <flux:heading size="lg" class="mb-2">{{ __('Tombol Kedua (Kanan)') }}</flux:heading>
                         <flux:text class="mb-4" size="sm">{{ __('Label dan link tujuan redirect untuk tombol kedua.') }}</flux:text>
                         <div class="space-y-4">
                             <flux:input name="button_secondary_label" :label="__('Nama Tombol Kedua')" placeholder="Contoh: Berita Kegiatan" :value="old('button_secondary_label', $slider->button_secondary_label)" />

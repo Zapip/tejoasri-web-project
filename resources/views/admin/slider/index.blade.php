@@ -1,5 +1,5 @@
 <x-layouts::app :title="__('Manajemen Slide Hero')">
-    <div class="p-6">
+    <div class="p-2">
         <div class="flex items-center justify-between mb-6">
             <div>
                 <flux:heading size="xl">{{ __('Slide Hero Halaman Utama') }}</flux:heading>
