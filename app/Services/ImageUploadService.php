@@ -19,7 +19,7 @@ class ImageUploadService
      * Handle the upload of an image and attach it to a model.
      * Auto-resizes large images and converts to webp.
      */
-    public function uploadAndAttach(Model $model, UploadedFile $file, bool $isPrimary = false): Media
+    public function uploadAndAttach(Model $model, UploadedFile $file, bool $isPrimary = false, ?int $sortOrder = null): Media
     {
         $manager = new ImageManager(new Driver);
         $image = $manager->decode($file);
@@ -48,8 +48,8 @@ class ImageUploadService
         $media = new Media([
             'file_path' => $path,
             'is_primary' => $isPrimary,
-            // Calculate sort order: put at the end
-            'sort_order' => $model->gallery()->count('*'),
+            // Calculate sort order: put at the end if not specified
+            'sort_order' => $sortOrder ?? $model->gallery()->count('*'),
         ]);
 
         $model->gallery()->save($media);

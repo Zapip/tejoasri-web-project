@@ -14,10 +14,16 @@ class DashboardController extends Controller
 {
     public function index(): View
     {
-        $totalBumdes = Usaha::query()->where('kategori', 'bumdes')->count('*');
-        $totalUmkm = Usaha::query()->where('kategori', 'umkm')->count('*');
-        $totalKerambaIndividu = Usaha::query()->where('kategori', 'keramba_individu')->count('*');
-        $totalKerambaDesa = Usaha::query()->where('kategori', 'keramba_desa')->count('*');
+        $usahaCounts = Usaha::query()
+            ->selectRaw('kategori, count(*) as total')
+            ->groupBy('kategori')
+            ->pluck('total', 'kategori')
+            ->toArray();
+
+        $totalBumdes = $usahaCounts['bumdes'] ?? 0;
+        $totalUmkm = $usahaCounts['umkm'] ?? 0;
+        $totalKerambaIndividu = $usahaCounts['keramba_individu'] ?? 0;
+        $totalKerambaDesa = $usahaCounts['keramba_desa'] ?? 0;
         $totalKeramba = $totalKerambaIndividu + $totalKerambaDesa;
 
         $totalProduk = Produk::query()->count('*');

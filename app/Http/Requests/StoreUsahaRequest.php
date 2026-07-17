@@ -18,10 +18,10 @@ class StoreUsahaRequest extends FormRequest
     {
         return [
             'nama_usaha' => ['required', 'string', 'max:255'],
-            'kategori' => ['required', 'string', 'in:bumdes,umkm,keramba_individu,keramba_desa'],
+            'kategori' => ['required', 'string', \Illuminate\Validation\Rule::in(\App\Enums\KategoriUsaha::values())],
             'deskripsi' => ['nullable', 'string'],
             'alamat' => ['nullable', 'string', 'max:255'],
-            'dusun' => ['nullable', 'string', 'in:pilang,tejo,rengin,bungkawak'],
+            'dusun' => ['nullable', 'string', \Illuminate\Validation\Rule::in(\App\Enums\Dusun::values())],
             'kontak_wa' => ['required', 'string', 'max:30'],
             'pengelola' => ['required', 'string', 'max:255'],
             'map_url' => ['nullable', 'string', 'url', 'max:2000'],

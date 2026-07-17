@@ -48,42 +48,33 @@ class ProdukController extends Controller
         $produks = $query->paginate(12)->withQueryString();
         $activeFilter = $kategori ?? 'semua';
 
-        // Calculate counts for each category of business owning the product
-        $countAll = Produk::query()->where('is_available', true);
-        $countBumdes = Produk::query()->where('is_available', true)->whereHas('usaha', function ($q) {
-            $q->where('kategori', 'bumdes');
-        });
-        $countUmkm = Produk::query()->where('is_available', true)->whereHas('usaha', function ($q) {
-            $q->where('kategori', 'umkm');
-        });
-        $countKerambaIndividu = Produk::query()->where('is_available', true)->whereHas('usaha', function ($q) {
-            $q->where('kategori', 'keramba_individu');
-        });
-        $countKerambaDesa = Produk::query()->where('is_available', true)->whereHas('usaha', function ($q) {
-            $q->where('kategori', 'keramba_desa');
-        });
+        // Calculate counts for each category of business owning the product in a single query
+        $countsQuery = Produk::query()
+            ->where('produks.is_available', true)
+            ->join('usahas', 'produks.usaha_id', '=', 'usahas.id');
 
         if ($search) {
-            $searchFilter = function ($q) use ($search) {
-                $q->where('nama_produk', 'like', '%'.$search.'%')
-                    ->orWhere('deskripsi', 'like', '%'.$search.'%')
-                    ->orWhereHas('usaha', function ($qu) use ($search) {
-                        $qu->where('nama_usaha', 'like', '%'.$search.'%');
-                    });
-            };
-            $countAll->where($searchFilter);
-            $countBumdes->where($searchFilter);
-            $countUmkm->where($searchFilter);
-            $countKerambaIndividu->where($searchFilter);
-            $countKerambaDesa->where($searchFilter);
+            $countsQuery->where(function ($q) use ($search) {
+                $q->where('produks.nama_produk', 'like', '%'.$search.'%')
+                    ->orWhere('produks.deskripsi', 'like', '%'.$search.'%')
+                    ->orWhere('usahas.nama_usaha', 'like', '%'.$search.'%');
+            });
         }
 
+        $categoryCounts = $countsQuery
+            ->selectRaw('usahas.kategori, count(produks.id) as total')
+            ->groupBy('usahas.kategori')
+            ->pluck('total', 'usahas.kategori')
+            ->toArray();
+
+        $totalCount = array_sum($categoryCounts);
+
         $counts = [
-            'semua' => $countAll->count(),
-            'bumdes' => $countBumdes->count(),
-            'umkm' => $countUmkm->count(),
-            'keramba_individu' => $countKerambaIndividu->count(),
-            'keramba_desa' => $countKerambaDesa->count(),
+            'semua' => $totalCount,
+            'bumdes' => $categoryCounts['bumdes'] ?? 0,
+            'umkm' => $categoryCounts['umkm'] ?? 0,
+            'keramba_individu' => $categoryCounts['keramba_individu'] ?? 0,
+            'keramba_desa' => $categoryCounts['keramba_desa'] ?? 0,
         ];
 
         // SEO

@@ -35,8 +35,9 @@ class ProdukController extends Controller
 
         if ($request->hasFile('images')) {
             $isFirst = true;
+            $currentSortOrder = 0;
             foreach ($request->file('images') as $file) {
-                $uploadService->uploadAndAttach($produk, $file, $isFirst);
+                $uploadService->uploadAndAttach($produk, $file, $isFirst, $currentSortOrder++);
                 $isFirst = false;
             }
         }
@@ -62,9 +63,10 @@ class ProdukController extends Controller
         $produk->update($data);
 
         if ($request->hasFile('images')) {
+            $currentSortOrder = $produk->gallery()->count('*');
             foreach ($request->file('images') as $file) {
                 $isPrimary = $produk->gallery()->where('is_primary', true)->doesntExist();
-                $uploadService->uploadAndAttach($produk, $file, $isPrimary);
+                $uploadService->uploadAndAttach($produk, $file, $isPrimary, $currentSortOrder++);
             }
         }
 

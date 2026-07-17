@@ -49,8 +49,9 @@ class ArticleController extends Controller
 
         if ($request->hasFile('images')) {
             $isFirst = true;
+            $currentSortOrder = 0;
             foreach ($request->file('images') as $file) {
-                $uploadService->uploadAndAttach($article, $file, $isFirst);
+                $uploadService->uploadAndAttach($article, $file, $isFirst, $currentSortOrder++);
                 $isFirst = false;
             }
         }
@@ -79,9 +80,10 @@ class ArticleController extends Controller
         $kegiatan->update($data);
 
         if ($request->hasFile('images')) {
+            $currentSortOrder = $kegiatan->gallery()->count('*');
             foreach ($request->file('images') as $file) {
                 $isPrimary = $kegiatan->gallery()->where('is_primary', true)->doesntExist();
-                $uploadService->uploadAndAttach($kegiatan, $file, $isPrimary);
+                $uploadService->uploadAndAttach($kegiatan, $file, $isPrimary, $currentSortOrder++);
             }
         }
 

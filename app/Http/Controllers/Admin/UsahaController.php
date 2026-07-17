@@ -50,8 +50,9 @@ class UsahaController extends Controller
 
         if ($request->hasFile('images')) {
             $isFirst = true;
+            $currentSortOrder = 0;
             foreach ($request->file('images') as $file) {
-                $uploadService->uploadAndAttach($usaha, $file, $isFirst);
+                $uploadService->uploadAndAttach($usaha, $file, $isFirst, $currentSortOrder++);
                 $isFirst = false;
             }
         }
@@ -81,10 +82,11 @@ class UsahaController extends Controller
         $usaha->update($data);
 
         if ($request->hasFile('images')) {
+            $currentSortOrder = $usaha->gallery()->count('*');
             foreach ($request->file('images') as $file) {
                 // If this is the first image and no primary image exists, make it primary
                 $isPrimary = $usaha->gallery()->where('is_primary', true)->doesntExist();
-                $uploadService->uploadAndAttach($usaha, $file, $isPrimary);
+                $uploadService->uploadAndAttach($usaha, $file, $isPrimary, $currentSortOrder++);
             }
         }
 

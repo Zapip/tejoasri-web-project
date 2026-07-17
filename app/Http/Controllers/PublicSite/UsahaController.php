@@ -33,31 +33,30 @@ class UsahaController extends Controller
         $usahas = $query->paginate(12)->withQueryString();
         $activeFilter = $kategori ?? 'semua';
 
-        // Calculate counts for each category
-        $countAll = Usaha::query();
-        $countBumdes = Usaha::query()->where('kategori', 'bumdes');
-        $countUmkm = Usaha::query()->where('kategori', 'umkm');
-        $countKerambaIndividu = Usaha::query()->where('kategori', 'keramba_individu');
-        $countKerambaDesa = Usaha::query()->where('kategori', 'keramba_desa');
+        // Calculate counts for each category in a single query
+        $countsQuery = Usaha::query();
 
         if ($search) {
-            $searchFilter = function ($q) use ($search) {
+            $countsQuery->where(function ($q) use ($search) {
                 $q->where('nama_usaha', 'like', '%'.$search.'%')
                     ->orWhere('deskripsi', 'like', '%'.$search.'%');
-            };
-            $countAll->where($searchFilter);
-            $countBumdes->where($searchFilter);
-            $countUmkm->where($searchFilter);
-            $countKerambaIndividu->where($searchFilter);
-            $countKerambaDesa->where($searchFilter);
+            });
         }
 
+        $categoryCounts = $countsQuery
+            ->selectRaw('kategori, count(*) as total')
+            ->groupBy('kategori')
+            ->pluck('total', 'kategori')
+            ->toArray();
+
+        $totalCount = array_sum($categoryCounts);
+
         $counts = [
-            'semua' => $countAll->count(),
-            'bumdes' => $countBumdes->count(),
-            'umkm' => $countUmkm->count(),
-            'keramba_individu' => $countKerambaIndividu->count(),
-            'keramba_desa' => $countKerambaDesa->count(),
+            'semua' => $totalCount,
+            'bumdes' => $categoryCounts['bumdes'] ?? 0,
+            'umkm' => $categoryCounts['umkm'] ?? 0,
+            'keramba_individu' => $categoryCounts['keramba_individu'] ?? 0,
+            'keramba_desa' => $categoryCounts['keramba_desa'] ?? 0,
         ];
 
         // SEO

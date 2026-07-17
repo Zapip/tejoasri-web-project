@@ -16,10 +16,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             OperatorSeeder::class,
-            ArticleSeeder::class,
-            UsahaSeeder::class,
             SettingSeeder::class,
-            SliderSeeder::class,
+            // ArticleSeeder::class,
+            // UsahaSeeder::class,
+            // SliderSeeder::class,
         ]);
     }
 }

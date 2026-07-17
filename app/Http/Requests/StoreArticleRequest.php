@@ -17,10 +17,10 @@ class StoreArticleRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'category' => ['required', 'in:berita,event,kegiatan'],
+            'category' => ['required', \Illuminate\Validation\Rule::in(\App\Enums\ArticleCategory::values())],
             'content' => ['required', 'string'],
             'event_date' => ['nullable', 'date'],
-            'status' => ['required', 'in:draft,published'],
+            'status' => ['required', \Illuminate\Validation\Rule::in(\App\Enums\ArticleStatus::values())],
             'images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:7168'], // Max 7MB
         ];
     }

@@ -21,7 +21,7 @@ class SettingSeeder extends Seeder
                 'alamat_desa' => 'Desa Tejoasri, Kec. Laren, Kab. Lamongan, Jawa Timur',
                 'operator_whatsapp' => '6281234567890',
                 'email_desa' => 'info@tejoasri.desa.id',
-                'deskripsi_situs' => 'Platform digital untuk mempromosikan dan mendokumentasikan perekonomian Desa Tejoasri — unit usaha BUMDes dan UMKM warga.',
+                'deskripsi_situs' => 'Platform digital untuk mempromosikan dan mendokumentasikan perekonomian Desa Tejoasri — unit usaha BUMDes, Petani Keramba dan UMKM warga.',
             ]
         );
     }
