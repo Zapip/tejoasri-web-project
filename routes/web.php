@@ -43,5 +43,5 @@ Route::get('/dashboard', function () {
     return redirect()->route('admin.dashboard');
 })->middleware(['auth'])->name('dashboard');
 
-require __DIR__.'/admin.php';
-require __DIR__.'/settings.php';
+require __DIR__ . '/admin.php';
+require __DIR__ . '/settings.php';

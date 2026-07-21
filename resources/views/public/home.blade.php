@@ -39,7 +39,7 @@
 
     {{-- Hero Section (Swiper.js) --}}
     <section class="container-page py-6">
-        <div class="swiper mySwiper overflow-hidden rounded-3xl" style="height: 580px; box-shadow: var(--shadow-lg);">
+        <div class="swiper mySwiper overflow-hidden rounded-3xl h-[620px] sm:h-[580px]" style="box-shadow: var(--shadow-lg);">
             <div class="swiper-wrapper">
                 @forelse($sliders as $slider)
                     <div class="swiper-slide relative">
@@ -58,39 +58,39 @@
                         @endif
                         <div
                             class="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-black/20 flex items-center">
-                            <div class="p-8 md:p-16 max-w-3xl text-left text-white">
+                            <div class="px-6 py-8 md:p-16 max-w-3xl text-left text-white">
                                 <span
                                     class="text-xs uppercase tracking-widest bg-[#fed65b] text-[#745c00] font-bold px-3 py-1 rounded-full inline-block"
                                     data-aos="fade-up" data-aos-delay="100">
                                     {{ $slider->label }}
                                 </span>
-                                <h1 class="text-display-lg-mobile md:text-display-lg mt-4 font-bold leading-tight"
+                                <h1 class="text-display-lg-mobile md:text-display-lg mt-4 font-bold leading-tight  md:line-clamp-none"
                                     data-aos="fade-up" data-aos-delay="200">
                                     {{ $slider->title }}
                                 </h1>
                                 @if($slider->description)
-                                    <p class="text-body-lg mt-4 text-zinc-100 opacity-90 max-w-[60ch]" data-aos="fade-up"
+                                    <p class="text-body-md mt-4 text-zinc-100 opacity-90 max-w-[60ch] sm:line-clamp-4 md:line-clamp-none" data-aos="fade-up"
                                         data-aos-delay="300">
                                         {{ $slider->description }}
                                     </p>
                                 @endif
-                                <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-4 w-full" data-aos="fade-up"
+                                <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 w-full" data-aos="fade-up"
                                     data-aos-delay="400">
                                     @if($slider->button_primary_label && $slider->button_primary_url)
                                         <a href="{{ $slider->button_primary_url }}"
-                                            class="btn flex-1 md:flex-none btn-primary btn-lg shadow-md hover:scale-105 active:scale-95 transition-all">
+                                            class="btn flex-1 md:flex-none btn-primary md:btn-lg shadow-md hover:scale-105 active:scale-95 transition-all">
                                             {{ $slider->button_primary_label }}
                                         </a>
                                     @endif
                                     @if($slider->button_product_label)
                                         <a href="/produk"
-                                            class="btn flex-1 md:flex-none btn-lg bg-amber-300 text-zinc-900 shadow-md hover:scale-105 active:scale-95 transition-all">
+                                            class="btn flex-1 md:flex-none md:btn-lg bg-amber-300 text-zinc-900 shadow-md hover:scale-105 active:scale-95 transition-all">
                                             {{ $slider->button_product_label }}
                                         </a>
                                     @endif
                                     @if($slider->button_secondary_label && $slider->button_secondary_url)
                                         <a href="{{ $slider->button_secondary_url }}"
-                                            class="btn flex-1 md:flex-none btn-lg bg-white text-zinc-900 border border-white hover:bg-zinc-100 hover:scale-105 active:scale-95 transition-all">
+                                            class="btn flex-1 md:flex-none md:btn-lg bg-white text-zinc-900 border border-white hover:bg-zinc-100 hover:scale-105 active:scale-95 transition-all">
                                             {{ $slider->button_secondary_label }}
                                         </a>
                                     @endif
@@ -354,10 +354,25 @@
                                 <a href="https://wa.me/{{ $wa }}?text={{ $text }}" target="_blank" title="Pesan via WhatsApp"
                                     class="flex flex-1 gap-2 items-center justify-center px-4 py-2 rounded-full transition-all duration-200 hover:scale-105 active:scale-95 text-white font-semibold text-sm"
                                     style="background-color: #25d366;">
-                                    <svg class="size-4 fill-white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008 0c3.202.001 6.212 1.249 8.477 3.517 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997a11.905 11.905 0 0 1-5.717-1.464L0 24zm6.104-3.52c1.066.63 2.11.988 3.42 1.002.003 0 .007 0 .009 0 5.465 0 9.907-4.383 9.91-9.768.002-2.607-1.005-5.06-2.836-6.88C14.836 2.993 12.393 1.99 9.794 1.99 4.417 1.99.043 6.37.04 11.758c-.001 1.634.418 3.21 1.214 4.593l-.997 3.639 3.904-.997zM18.17 14.59c-.3-.15-1.776-.877-2.05-1.012-.278-.135-.48-.2-.68.1-.2.3-.777.9-1.013 1.127-.235.225-.47.225-.77.075-1.52-.75-2.67-1.3-3.72-2.2-.84-.75-1.28-1.55-1.43-1.85-.15-.3-.015-.46.135-.61.135-.135.3-.35.45-.525.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.525-.075-.15-.68-1.636-.93-2.236-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.525.075-.8.375-.275.3-1.05 1.026-1.05 2.5 0 1.475 1.075 2.9 1.225 3.1.15.2 2.11 3.22 5.11 4.52 1.9.82 3.1 1.02 4.2 1.06 1.11.04 2.12-.22 2.92-.34.8-.12 1.776-.726 2.05-1.426.275-.7 1.075-1.575 1.075-1.675-.15-.15-.4-.225-.7-.375z" />
-                                    </svg>
+                                    <svg class="size-4 fill-current" xmlns="http://www.w3.org/2000/svg"
+                                            xmlns:xlink="http://www.w3.org/1999/xlink" width="800px" height="800px"
+                                            viewBox="-2.73 0 1225.016 1225.016">
+                                            <path fill="#E0E0E0"
+                                                d="M1041.858 178.02C927.206 63.289 774.753.07 612.325 0 277.617 0 5.232 272.298 5.098 606.991c-.039 106.986 27.915 211.42 81.048 303.476L0 1225.016l321.898-84.406c88.689 48.368 188.547 73.855 290.166 73.896h.258.003c334.654 0 607.08-272.346 607.222-607.023.056-162.208-63.052-314.724-177.689-429.463zm-429.533 933.963h-.197c-90.578-.048-179.402-24.366-256.878-70.339l-18.438-10.93-191.021 50.083 51-186.176-12.013-19.087c-50.525-80.336-77.198-173.175-77.16-268.504.111-278.186 226.507-504.503 504.898-504.503 134.812.056 261.519 52.604 356.814 147.965 95.289 95.36 147.728 222.128 147.688 356.948-.118 278.195-226.522 504.543-504.693 504.543z" />
+                                            <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="609.77" y1="1190.114"
+                                                x2="609.77" y2="21.084">
+                                                <stop offset="0" stop-color="#20b038" />
+                                                <stop offset="1" stop-color="#60d66a" />
+                                            </linearGradient>
+                                            <path fill="url(#a)"
+                                                d="M27.875 1190.114l82.211-300.18c-50.719-87.852-77.391-187.523-77.359-289.602.133-319.398 260.078-579.25 579.469-579.25 155.016.07 300.508 60.398 409.898 169.891 109.414 109.492 169.633 255.031 169.57 409.812-.133 319.406-260.094 579.281-579.445 579.281-.023 0 .016 0 0 0h-.258c-96.977-.031-192.266-24.375-276.898-70.5l-307.188 80.548z" />
+                                            <image overflow="visible" opacity=".08" width="682" height="639"
+                                                xlink:href="FCC0802E2AF8A915.png" transform="translate(270.984 291.372)" />
+                                            <path fill-rule="evenodd" clip-rule="evenodd" fill="#FFF"
+                                                d="M462.273 349.294c-11.234-24.977-23.062-25.477-33.75-25.914-8.742-.375-18.75-.352-28.742-.352-10 0-26.25 3.758-39.992 18.766-13.75 15.008-52.5 51.289-52.5 125.078 0 73.797 53.75 145.102 61.242 155.117 7.5 10 103.758 166.266 256.203 226.383 126.695 49.961 152.477 40.023 179.977 37.523s88.734-36.273 101.234-71.297c12.5-35.016 12.5-65.031 8.75-71.305-3.75-6.25-13.75-10-28.75-17.5s-88.734-43.789-102.484-48.789-23.75-7.5-33.75 7.516c-10 15-38.727 48.773-47.477 58.773-8.75 10.023-17.5 11.273-32.5 3.773-15-7.523-63.305-23.344-120.609-74.438-44.586-39.75-74.688-88.844-83.438-103.859-8.75-15-.938-23.125 6.586-30.602 6.734-6.719 15-17.508 22.5-26.266 7.484-8.758 9.984-15.008 14.984-25.008 5-10.016 2.5-18.773-1.25-26.273s-32.898-81.67-46.234-111.326z" />
+                                            <path fill="#FFF"
+                                                d="M1036.898 176.091C923.562 62.677 772.859.185 612.297.114 281.43.114 12.172 269.286 12.039 600.137 12 705.896 39.633 809.13 92.156 900.13L7 1211.067l318.203-83.438c87.672 47.812 186.383 73.008 286.836 73.047h.255.003c330.812 0 600.109-269.219 600.25-600.055.055-160.343-62.328-311.108-175.649-424.53zm-424.601 923.242h-.195c-89.539-.047-177.344-24.086-253.93-69.531l-18.227-10.805-188.828 49.508 50.414-184.039-11.875-18.867c-49.945-79.414-76.312-171.188-76.273-265.422.109-274.992 223.906-498.711 499.102-498.711 133.266.055 258.516 52 352.719 146.266 94.195 94.266 146.031 219.578 145.992 352.852-.118 274.999-223.923 498.749-498.899 498.749z" />
+                                        </svg>
                                     <span>Pesan via WhatsApp</span>
                                 </a>
                             @endif

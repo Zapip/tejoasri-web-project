@@ -19,7 +19,7 @@ class DatabaseSeeder extends Seeder
             SettingSeeder::class,
             // ArticleSeeder::class,
             // UsahaSeeder::class,
-            SliderSeeder::class,
+            // SliderSeeder::class,
         ]);
     }
 }

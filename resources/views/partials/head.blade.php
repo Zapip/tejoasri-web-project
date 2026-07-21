@@ -8,7 +8,9 @@
 {{-- SEO Meta Tags --}}
 <meta name="description"
     content="{{ $meta_description ?? $site_setting->deskripsi_situs ?? 'Portal Ekonomi Desa Tejoasri — platform digital untuk mempromosikan unit usaha BUMDes, UMKM, dan kegiatan ekonomi desa.' }}">
+<meta name="keywords" content="tejoasri, desa tejoasri, BUMDes, UMKM, keramba, keramba perorangan, keramba desa, petani kerambah, ikan tambak,laren, lamongan, pemerintah desa tejoasri, tejoasri laren, tejoasri lamongan, tejoasri laren lamongan, warga tejoasri, dayung, lomba dayung, lomba dayung tejoasri, tejoasri dayung, sungai bengawan solo">
 <link rel="canonical" href="{{ $meta_canonical ?? url()->current() }}">
+
 
 {{-- Open Graph --}}
 <meta property="og:type" content="{{ $meta_og_type ?? 'website' }}">
