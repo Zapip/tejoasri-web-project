@@ -75,12 +75,8 @@
                         {{-- Meta Badges --}}
                         <div class="flex items-center gap-3 mb-5 flex-wrap"
                             data-aos="fade-up" data-aos-delay="100">
-                            <span class="badge {{ $article->category === 'berita' ? 'badge-umkm' : ($article->category === 'event' ? 'badge-bumdes' : 'bg-blue-100 text-blue-800') }} uppercase tracking-wider text-[11px] font-bold">
-                                @if($article->category === 'kegiatan')
-                                    Kegiatan
-                                @else
-                                    {{ $article->category }}
-                                @endif
+                            <span class="badge {{ $article->category === 'berita' ? 'badge-berita' : ($article->category === 'event' ? 'badge-event' : 'badge-kegiatan') }}">
+                                {{ ucfirst($article->category) }}
                             </span>
 
                             <span class="text-caption" style="color: var(--color-text-muted);">

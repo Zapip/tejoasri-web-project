@@ -430,11 +430,16 @@
                                 </div>
                             @endif
 
-                            {{-- Category Badge --}}
-                            <div class="absolute top-4 right-4">
-                                <span class="badge {{ $usaha->kategori === 'bumdes' ? 'badge-bumdes' : 'badge-umkm' }}">
-                                    {{ $usaha->kategori === 'bumdes' ? 'BUMDes' : 'UMKM' }}
-                                </span>
+                            <div class="absolute top-4 right-4 z-10">
+                                @if($usaha->kategori === 'bumdes')
+                                    <span class="badge badge-bumdes">BUMDes</span>
+                                @elseif($usaha->kategori === 'umkm')
+                                    <span class="badge badge-umkm">UMKM</span>
+                                @elseif($usaha->kategori === 'keramba_individu')
+                                    <span class="badge badge-keramba-individu">Keramba Perorangan</span>
+                                @elseif($usaha->kategori === 'keramba_desa')
+                                    <span class="badge badge-keramba-desa">Keramba Desa</span>
+                                @endif
                             </div>
                         </div>
 

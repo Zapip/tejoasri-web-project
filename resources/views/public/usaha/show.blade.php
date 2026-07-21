@@ -87,7 +87,7 @@
                         @if($usaha->deskripsi)
                             <div data-aos="fade-up" data-aos-delay="400">
                                 @if(strlen(strip_tags($usaha->deskripsi)) > 300)
-                                    <article class="prose prose-zinc dark:prose-invert max-w-none mb-8"
+                                    <article class="prose prose-zinc max-w-none mb-8"
                                         x-data="{ expanded: false }">
                                         <div class="relative">
                                             <div :class="expanded ? 'max-h-none pb-4' : 'max-h-[200px] overflow-hidden'"
@@ -114,7 +114,7 @@
                                         </button>
                                     </article>
                                 @else
-                                    <article class="prose prose-zinc dark:prose-invert max-w-none mb-8">
+                                    <article class="prose prose-zinc max-w-none mb-8">
                                         <div class="text-body-lg" style="color: var(--color-text-body); line-height: 1.8;">
                                             {!! $usaha->deskripsi !!}
                                         </div>

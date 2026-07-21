@@ -182,47 +182,57 @@
 .badge {
     display: inline-flex;
     align-items: center;
-    padding: 4px 12px;
-    font-size: 12px;
-    font-weight: 600;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
     border-radius: var(--radius-full);
+    border: 1px solid transparent;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
 }
 
 .badge-bumdes {
-    background-color: rgba(212, 175, 55, 0.15);
-    color: var(--color-gold-accent);
+    background-color: #fef3c7;
+    color: #78350f;
+    border-color: #f59e0b;
 }
 
 .badge-umkm {
-    background-color: rgba(47, 125, 79, 0.12);
-    color: var(--color-success);
+    background-color: #dcfce7;
+    color: #14532d;
+    border-color: #22c55e;
 }
 
 .badge-keramba-individu {
-    background-color: rgba(59, 130, 246, 0.15);
-    color: #2563eb;
+    background-color: #dbeafe;
+    color: #1e3a8a;
+    border-color: #3b82f6;
 }
 
 .badge-keramba-desa {
-    background-color: rgba(79, 70, 229, 0.15);
-    color: #4f46e5;
+    background-color: #e0e7ff;
+    color: #312e81;
+    border-color: #6366f1;
 }
 
 .badge-berita {
-    background-color: rgba(0, 69, 39, 0.08);
-    color: var(--color-primary);
+    background-color: #e0f2fe;
+    color: #075985;
+    border-color: #0284c7;
 }
 
 .badge-event {
-    background-color: rgba(115, 92, 0, 0.1);
-    color: var(--color-secondary);
+    background-color: #ffedd5;
+    color: #7c2d12;
+    border-color: #f97316;
 }
 
 .badge-kegiatan {
-    background-color: rgba(47, 125, 79, 0.12);
-    color: var(--color-success);
+    background-color: #d1fae5;
+    color: #064e3b;
+    border-color: #10b981;
 }
 
 /* ============================================
@@ -508,13 +518,15 @@
 }
 
 .badge-success {
-    background-color: rgba(47, 125, 79, 0.12);
-    color: var(--color-success);
+    background-color: #dcfce7;
+    color: #14532d;
+    border-color: #22c55e;
 }
 
 .badge-danger {
-    background-color: rgba(186, 26, 26, 0.1);
-    color: var(--color-error);
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-color: #ef4444;
 }
 
 /* ============================================

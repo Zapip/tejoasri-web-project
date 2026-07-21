@@ -16,14 +16,9 @@
             </div>
         @endif
 
-        {{-- Category Badge overlay --}}
-        <div class="absolute top-4 left-4">
-            <span class="badge {{ $article->category === 'berita' ? 'badge-umkm' : ($article->category === 'event' ? 'badge-bumdes' : 'bg-blue-100 text-blue-800') }} uppercase tracking-wider text-[11px] font-bold">
-                @if($article->category === 'kegiatan')
-                    Kegiatan
-                @else
-                    {{ $article->category }}
-                @endif
+        <div class="absolute top-4 left-4 z-10">
+            <span class="badge {{ $article->category === 'berita' ? 'badge-berita' : ($article->category === 'event' ? 'badge-event' : 'badge-kegiatan') }}">
+                {{ ucfirst($article->category) }}
             </span>
         </div>
     </div>
