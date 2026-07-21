@@ -29,7 +29,7 @@ class StoreProdukRequest extends FormRequest
             'harga' => ['nullable', 'numeric', 'min:0'],
             'satuan' => ['nullable', 'string', 'max:50'],
             'is_available' => ['boolean'],
-            'images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:7168'],
+            'images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,heic,heif', 'max:7168'],
         ];
     }
 }

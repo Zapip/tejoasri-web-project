@@ -12,7 +12,7 @@ class UpdateSliderRequest extends StoreSliderRequest
     public function rules(): array
     {
         $rules = parent::rules();
-        $rules['image'] = ['nullable', 'image', 'max:7168'];
+        $rules['image'] = ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,heic,heif', 'max:7168'];
 
         return $rules;
     }

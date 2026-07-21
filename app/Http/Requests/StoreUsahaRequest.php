@@ -26,7 +26,7 @@ class StoreUsahaRequest extends FormRequest
             'pengelola' => ['required', 'string', 'max:255'],
             'map_url' => ['nullable', 'string', 'url', 'max:2000'],
             'toko_online_url' => ['nullable', 'string', 'url', 'max:2000'],
-            'images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:7168'], // Max 7MB
+            'images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,heic,heif', 'max:7168'], // Max 7MB
         ];
     }
 }

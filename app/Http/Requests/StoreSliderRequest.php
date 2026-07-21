@@ -32,7 +32,7 @@ class StoreSliderRequest extends FormRequest
             'button_secondary_url' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['required', 'integer', 'min:0'],
             'is_active' => ['nullable', 'in:true,false,on,off,1,0'],
-            'image' => ['required', 'image', 'max:7168'],
+            'image' => ['required', 'image', 'mimes:jpeg,png,jpg,webp,heic,heif', 'max:7168'],
         ];
     }
 }

@@ -21,7 +21,7 @@ class StoreArticleRequest extends FormRequest
             'content' => ['required', 'string'],
             'event_date' => ['nullable', 'date'],
             'status' => ['required', \Illuminate\Validation\Rule::in(\App\Enums\ArticleStatus::values())],
-            'images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:7168'], // Max 7MB
+            'images.*' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp,heic,heif', 'max:7168'], // Max 7MB
         ];
     }
 }
