@@ -202,12 +202,7 @@
                                     @php
                                         $wa = preg_replace('/^0/', '62', preg_replace('/[^0-9]/', '', $produk->usaha->kontak_wa));
                                         $text = urlencode(
-                                            "Assalamualaikum, saya ingin memesan produk dari *" . $produk->usaha->nama_usaha . "*.\n\n" .
-                                            "Produk: *" . $produk->nama_produk . "*\n" .
-                                            "Nama: \n" .
-                                            "Alamat: \n" .
-                                            "Jumlah: \n\n" .
-                                            "Mohon konfirmasi ketersediaan dan total harganya ya Kak. Terima kasih"
+                                            $site_setting->buildWaMessage($produk->usaha->nama_usaha, $produk->nama_produk)
                                         );
                                     @endphp
                                     <a href="https://wa.me/{{ $wa }}?text={{ $text }}" target="_blank" title="Pesan via WhatsApp"

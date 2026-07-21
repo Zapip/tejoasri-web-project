@@ -199,7 +199,7 @@
                     <div class="mt-10 flex gap-4 overflow-x-auto pb-2" style="scrollbar-width: thin;">
                         @foreach($usaha->gallery as $media)
                             @php $imageUrl = Storage::url($media->file_path); @endphp
-                            <div @click="activeImage = '{{ $imageUrl }}'"
+                            <div @click="activeImage = '{{ $imageUrl }}'; window.scrollTo({top: 0, behavior: 'smooth'});"
                                 class="w-28 h-28 shrink-0 rounded-lg overflow-hidden cursor-pointer border-2 transition-all duration-200 hover:opacity-80 {{ $media->is_primary ? 'border-primary' : 'border-transparent' }}"
                                 :class="activeImage === '{{ $imageUrl }}' ? 'border-primary' : 'border-transparent'"
                                 style="{{ $media->is_primary ? 'border-color: var(--color-primary-container);' : 'border-color: transparent;' }}"
@@ -303,12 +303,7 @@
                                                 @php
                                                     $wa = preg_replace('/^0/', '62', preg_replace('/[^0-9]/', '', $usaha->kontak_wa));
                                                     $text = urlencode(
-                                                        "Assalamualaikum, saya ingin memesan produk dari *" . $usaha->nama_usaha . "*.\n\n" .
-                                                        "Produk: *" . $produk->nama_produk . "*\n" .
-                                                        "Nama: \n" .
-                                                        "Alamat: \n" .
-                                                        "Jumlah: \n\n" .
-                                                        "Mohon konfirmasi ketersediaan dan total harganya ya Kak. Terima kasih"
+                                                        $site_setting->buildWaMessage($usaha->nama_usaha, $produk->nama_produk)
                                                     );
                                                 @endphp
                                                 <a href="https://wa.me/{{ $wa }}?text={{ $text }}" target="_blank"

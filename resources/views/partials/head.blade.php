@@ -38,7 +38,7 @@
 @endif
 
 {{-- Favicon --}}
-<link rel="icon" href="{{ asset('logo.webp') }}" type="image/webp">
+<link rel="icon" href="{{ asset('favicon.ico') }}">
 <link rel="apple-touch-icon" href="{{ asset('logo.webp') }}">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">

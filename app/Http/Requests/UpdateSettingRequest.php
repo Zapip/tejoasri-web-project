@@ -30,6 +30,7 @@ class UpdateSettingRequest extends FormRequest
             'operator_whatsapp' => ['required', 'string', 'max:30'],
             'email_desa' => ['required', 'email', 'max:255'],
             'deskripsi_situs' => ['nullable', 'string'],
+            'wa_template_pesan' => ['nullable', 'string', 'max:1000'],
         ];
     }
 }

@@ -67,9 +67,28 @@
                     >{{ old('deskripsi_situs', $setting->deskripsi_situs) }}</textarea>
                 </div>
 
+                <div>
+                    <flux:label>Template Pesan WhatsApp Produk</flux:label>
+                    <p class="text-xs mt-1 mb-2" style="color: var(--color-zinc-500);">
+                        Gunakan placeholder berikut yang akan diganti otomatis: 
+                        <code class="px-1 py-0.5 bg-zinc-100 dark:bg-zinc-800 rounded text-[11px] font-mono">{nama_usaha}</code> 
+                        <code class="px-1 py-0.5 bg-zinc-100 dark:bg-zinc-800 rounded text-[11px] font-mono">{nama_produk}</code>
+                    </p>
+                    <textarea 
+                        name="wa_template_pesan" 
+                        id="wa_template_pesan"
+                        rows="6"
+                        class="mt-1 w-full border border-zinc-200 dark:border-zinc-700 rounded-lg p-3 dark:bg-zinc-900 text-sm focus:outline-none focus:ring-2 focus:ring-accent font-mono"
+                        placeholder="{{ \App\Models\Setting::DEFAULT_WA_TEMPLATE }}"
+                    >{{ old('wa_template_pesan', $setting->wa_template_pesan) }}</textarea>
+                    <p class="text-xs mt-1.5" style="color: var(--color-zinc-500);">
+                        Kosongkan untuk menggunakan template bawaan.
+                    </p>
+                </div>
+
                 <div class="flex items-center justify-end gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-700">
                     <flux:button variant="primary" type="submit" icon="check">
-                        {{ __('Simpan Perubahan') }}
+                        Simpan Perubahan
                     </flux:button>
                 </div>
             </form>
